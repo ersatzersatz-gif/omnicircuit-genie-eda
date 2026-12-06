@@ -1,0 +1,493 @@
+/* ==========================================================================
+   OmniCircuit Genie: Universal Purpose-to-Hardware EDA & Assembly Suite
+   Co-Created by Nathanial Andrew Pierson & Gemini • $0 Forever • Off-Grid/Online
+   ========================================================================== */
+
+:root {
+  --bg: #080f1a;
+  --bg-alt: #0f192b;
+  --card: #142238;
+  --card-hover: #1c2f4d;
+  --border: #284169;
+  --text: #eef5ff;
+  --muted: #94accf;
+  --primary: #22d3ee;
+  --primary-strong: #06b6d4;
+  --primary-fg: #03131a;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+  --focus: #fde047;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 12px;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="light"] {
+  --bg: #f3f6fb;
+  --bg-alt: #ffffff;
+  --card: #ffffff;
+  --card-hover: #e6eef8;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0284c7;
+  --primary-strong: #0369a1;
+  --primary-fg: #ffffff;
+  --emerald: #059669;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --focus: #ea580c;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="oled-offgrid"] {
+  --bg: #000000;
+  --bg-alt: #04080e;
+  --card: #08101a;
+  --card-hover: #0e1b2b;
+  --border: #1b314c;
+  --text: #e0f2fe;
+  --muted: #7dd3fc;
+  --primary: #2dd4bf;
+  --primary-strong: #14b8a6;
+  --primary-fg: #000000;
+}
+
+[data-theme="hc-aaa"] {
+  --bg: #000000;
+  --bg-alt: #0a0a0a;
+  --card: #121212;
+  --card-hover: #242424;
+  --border: #ffffff;
+  --text: #ffffff;
+  --muted: #f1f5f9;
+  --primary: #00ffff;
+  --primary-strong: #00cccc;
+  --primary-fg: #000000;
+  --emerald: #00ff66;
+  --amber: #ffd000;
+  --rose: #ff5555;
+  --focus: #ffff00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.52;
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1.2rem;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--emerald));
+  color: #03131a;
+  font-weight: 900;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-wrap h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.brand-wrap p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hdr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+.dot.offgrid {
+  background: var(--amber);
+}
+
+/* Wish Bar (The Circuit Genie Prompt Bar) */
+.genie-bar {
+  max-width: 1720px;
+  margin: 0.9rem auto 0;
+  padding: 0 1.2rem;
+}
+
+.genie-card {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.11), rgba(52, 211, 153, 0.08)), var(--card);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.wish-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--muted);
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  max-width: 1720px;
+  margin: 0.75rem auto 0;
+  padding: 0 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--muted);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn:hover {
+  color: var(--text);
+  background: var(--card-hover);
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+/* Main Grid */
+.eda-grid {
+  max-width: 1720px;
+  margin: 0.8rem auto 2rem;
+  padding: 0 1.2rem;
+  display: grid;
+  grid-template-columns: 325px minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1060px) {
+  .eda-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.95rem;
+  box-shadow: var(--shadow);
+}
+
+.view-pane {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+}
+.view-pane.active {
+  display: flex;
+}
+
+/* Buttons & Inputs */
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text);
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.btn:hover {
+  border-color: var(--primary);
+  background: var(--card-hover);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+.btn-primary:hover {
+  background: var(--primary-strong);
+}
+.btn-sm {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.74rem;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+select {
+  width: 100%;
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.46rem 0.68rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+/* Component Atlas Sidebar */
+.comp-list {
+  max-height: 450px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.comp-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0.6rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: start;
+  color: var(--text);
+  font-family: inherit;
+}
+.comp-card:hover {
+  border-color: var(--primary);
+  background: var(--card-hover);
+}
+
+.sym-thumb {
+  width: 44px;
+  height: 34px;
+  border-radius: 6px;
+  background: rgba(8, 15, 26, 0.75);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* EDA Canvas Stage */
+.canvas-stage {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #07101d;
+}
+[data-theme="light"] .canvas-stage {
+  background: #f8fafc;
+}
+
+#eda-canvas {
+  display: block;
+  width: 100%;
+  height: 430px;
+  cursor: grab;
+  touch-action: none;
+}
+#eda-canvas:active {
+  cursor: grabbing;
+}
+
+.stage-toolbar {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  right: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+.stage-toolbar > * {
+  pointer-events: auto;
+}
+
+.stage-Overlay-bottom {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0.55rem;
+  right: 0.55rem;
+  background: rgba(8, 15, 26, 0.88);
+  color: #eef5ff;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-radius: 8px;
+  padding: 0.42rem 0.7rem;
+  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#scope-canvas {
+  display: block;
+  width: 100%;
+  height: 125px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #040b14;
+}
+
+/* Tables & Code Outputs */
+.bom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+.bom-table th,
+.bom-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.48rem 0.45rem;
+  text-align: start;
+}
+.bom-table th {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.code-box {
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+.step-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.84rem;
+}
+
+@media print {
+  .app-header, .nav-tabs, .atlas-sidebar {
+    display: none !important;
+  }
+  .eda-grid {
+    grid-template-columns: 1fr;
+  }
+  .view-pane {
+    display: flex !important;
+  }
+}

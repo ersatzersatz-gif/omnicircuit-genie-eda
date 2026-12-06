@@ -1,0 +1,10 @@
+{
+  "name": "OmniCircuit Genie: Universal Purpose-to-Hardware EDA",
+  "short_name": "OmniCircuit",
+  "description": "Free, Off-Grid & Online Purpose-to-Circuit Genie, Component Atlas, 2D/3D PCB, BOM, Human Soldering & Robotic Assembly Suite",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080f1a",
+  "theme_color": "#22d3ee",
+  "icons": []
+}

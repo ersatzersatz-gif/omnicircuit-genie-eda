@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nathanial Andrew Pierson &amp; Gemini (Co-Creators)" />
+  <meta name="description" content="OmniCircuit Genie: Universal Purpose-to-Hardware EDA, Component Atlas, 3D PCB, BOM &amp; Human/Robotic Assembly Suite — Co-Created by Nathanial Andrew Pierson &amp; Gemini" />
+  <title>OmniCircuit Genie: Universal Purpose-to-Hardware EDA</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header" role="banner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">⚡</div>
+      <div>
+        <h1>OmniCircuit Genie: Universal Purpose-to-Hardware EDA</h1>
+        <p>Co-Created by Nathanial Andrew Pierson &amp; Gemini • $0 Forever • Off-Grid &amp; Online</p>
+      </div>
+    </div>
+
+    <div class="hdr-controls">
+      <span class="pill">
+        <span id="net-dot" class="dot"></span>
+        <span id="net-txt">Online + Off-Grid Autonomous</span>
+      </span>
+
+      <select id="pkg-select" aria-label="Assembly Technology" style="width:auto;">
+        <option value="TH">Through-Hole / Breadboard</option>
+        <option value="SMD">SMD / Robotic Pick-and-Place</option>
+      </select>
+
+      <button id="btn-speak-guide" type="button" class="btn btn-sm">🔊 Speak Overview</button>
+
+      <select id="theme-select" aria-label="Visual Theme" style="width:auto;">
+        <option value="dark">EDA Blueprint Dark</option>
+        <option value="light">Paper Schematic Light</option>
+        <option value="oled-offgrid">OLED Off-Grid Solar Saver</option>
+        <option value="hc-aaa">High-Contrast AAA</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Circuit Genie Purpose Prompt Bar -->
+  <section class="genie-bar" aria-label="Circuit Genie Purpose Synthesizer">
+    <div class="genie-card">
+      <label for="wish-input" style="color:var(--primary);font-size:0.84rem;">
+        ✨ Ask the Circuit Genie for ANY Electronic Purpose (Synthesizes Schematic + 2D/3D PCB + BOM + Human &amp; Robotic Assembly):
+      </label>
+      <div class="wish-row">
+        <input id="wish-input" type="text" style="flex:1;min-width:250px;" placeholder="Describe what your circuit should accomplish..." />
+        <button id="btn-voice-wish" type="button" class="btn" title="Speak Your Wish">🎙 Voice</button>
+        <button id="btn-grant-wish" type="button" class="btn btn-primary">⚡ Synthesize Circuit &amp; Board</button>
+      </div>
+      <div id="preset-wishes" class="preset-chips" aria-label="Sample Circuit Wishes"></div>
+    </div>
+  </section>
+
+  <!-- Primary Workspace Tabs -->
+  <nav class="nav-tabs" role="tablist">
+    <button id="tab-canvas" class="tab-btn" role="tab" aria-selected="true">1. Visual Schematic, 2D PCB &amp; 3D Board</button>
+    <button id="tab-bom" class="tab-btn" role="tab" aria-selected="false">2. Parts List (BOM &amp; Off-Grid Salvage)</button>
+    <button id="tab-human" class="tab-btn" role="tab" aria-selected="false">3. Human Soldering &amp; Breadboard Guide</button>
+    <button id="tab-automated" class="tab-btn" role="tab" aria-selected="false">4. Automated Pick-and-Place, CNC &amp; SPICE</button>
+  </nav>
+
+  <!-- Main Grid -->
+  <main class="eda-grid">
+    <!-- Left Sidebar: Universal 14-Family Electronic Component Atlas -->
+    <aside class="atlas-sidebar panel">
+      <h2 style="margin:0 0 0.4rem;font-size:0.96rem;">Universal Component Atlas</h2>
+      <select id="family-filter" aria-label="Component Family Filter" style="margin-bottom:0.45rem;"></select>
+      <input id="atlas-search" type="search" placeholder="Search 14 families (MOSFET, LoRa, 555, tube, solar...)" />
+      <div id="atlas-count" style="font-size:0.72rem;color:var(--muted);margin-top:0.35rem;"></div>
+      <div id="atlas-list" class="comp-list"></div>
+    </aside>
+
+    <!-- Right Dynamic Panes -->
+    <section>
+      <div id="circuit-summary-banner" class="panel" style="margin-bottom:1rem;font-weight:700;font-size:0.9rem;color:var(--primary);"></div>
+
+      <!-- PANE 1: SCHEMATIC, 2D PCB, 3D BOARD & OSCILLOSCOPE -->
+      <div id="pane-canvas" class="view-pane active">
+        <div class="panel" style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="canvas-stage">
+            <canvas id="eda-canvas" tabindex="0" aria-label="Interactive Schematic, 2D PCB, and 3D Circuit Board Canvas"></canvas>
+
+            <div class="stage-toolbar">
+              <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                <button id="mode-sch" type="button" class="btn btn-primary btn-sm">Schematic + Current</button>
+                <button id="mode-pcb2d" type="button" class="btn btn-sm">2D Copper PCB</button>
+                <button id="mode-pcb3d" type="button" class="btn btn-sm">3D Rotating Board</button>
+              </div>
+              <div style="display:flex;gap:0.35rem;">
+                <button id="btn-toggle-sim" type="button" class="btn btn-sm">⏯ Live Sim</button>
+                <button id="btn-zoom-in" type="button" class="btn btn-sm">＋</button>
+                <button id="btn-zoom-out" type="button" class="btn btn-sm">－</button>
+              </div>
+            </div>
+
+            <div class="stage-Overlay-bottom">
+              <span id="part-inspector">Click or drag any component to inspect its value, pinout, role, and off-grid salvage source!</span>
+            </div>
+          </div>
+
+          <div>
+            <label>Live Nodal Virtual Oscilloscope (Rail Health &amp; Signal Output)</label>
+            <canvas id="scope-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0;font-size:0.95rem;">Circuit Genie Engineering Rationale &amp; Protection Architecture</h3>
+          <div id="genie-notes"></div>
+        </div>
+      </div>
+
+      <!-- PANE 2: BILL OF MATERIALS (BOM) -->
+      <div id="pane-bom" class="view-pane">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <div>
+              <h3 style="margin:0;">Complete Engineering Parts List (Bill of Materials)</h3>
+              <div id="bom-total" style="font-size:0.82rem;color:var(--emerald);font-weight:700;margin-top:0.15rem;"></div>
+            </div>
+            <button id="btn-dl-bom" type="button" class="btn btn-primary">⬇ Download BOM (.csv)</button>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="bom-table">
+              <thead>
+                <tr>
+                  <th>Ref</th>
+                  <th>Component</th>
+                  <th>Value / Spec</th>
+                  <th>Package</th>
+                  <th>Circuit Role</th>
+                  <th>Off-Grid Scrap Salvage Source</th>
+                  <th>Est.</th>
+                </tr>
+              </thead>
+              <tbody id="bom-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 3: HUMAN ASSEMBLY & SOLDERING INSTRUCTIONS -->
+      <div id="pane-human" class="view-pane">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <div>
+              <h3 style="margin:0;">Human Assembly, Soldering Order &amp; Breadboard Wiring Guide</h3>
+              <p style="margin:0.15rem 0 0;font-size:0.82rem;color:var(--muted);">
+                Automatically ordered lowest-to-tallest profile with polarity Poka-Yoke warnings, zero-PCB point-to-point netlist, and multimeter smoke-test checks.
+              </p>
+            </div>
+            <button id="btn-print-human" type="button" class="btn btn-primary">🖨 Print Bench Assembly Sheet</button>
+          </div>
+
+          <div id="human-steps"></div>
+        </div>
+      </div>
+
+      <!-- PANE 4: AUTOMATED SYSTEMS (PICK-AND-PLACE, CNC G-CODE & SPICE) -->
+      <div id="pane-automated" class="view-pane">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <button id="fmt-pnp" type="button" class="btn btn-primary btn-sm">1. SMT Pick-and-Place (.pos CSV + Reflow/AOI)</button>
+              <button id="fmt-gcode" type="button" class="btn btn-sm">2. Desktop CNC Isolation Milling G-Code (.nc)</button>
+              <button id="fmt-spice" type="button" class="btn btn-sm">3. Standard SPICE Netlist (.cir)</button>
+            </div>
+            <button id="btn-dl-auto" type="button" class="btn btn-primary btn-sm">⬇ Download Machine File</button>
+          </div>
+
+          <div id="auto-code-box" class="code-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:1rem 1.2rem 1.8rem;color:var(--muted);font-size:0.79rem;border-top:1px solid var(--border);">
+    <strong>OmniCircuit Genie: Universal Purpose-to-Hardware EDA &amp; Assembly Suite</strong> • Co-Created by <strong>Nathanial Andrew Pierson &amp; Gemini</strong> • Released Freely ($0 Forever, MIT Open Hardware/Software Commons)
+  </footer>
+
+  <script src="components.js"></script>
+  <script src="genie.js"></script>
+  <script src="eda_renderer.js"></script>
+  <script src="manufacturing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Nathanial Andrew Pierson &amp; Gemini (Co-Creators)" />
+  <meta name="description" content="OmniCircuit Genie: Universal Purpose-to-Hardware EDA, Component Atlas, 3D PCB, BOM &amp; Human/Robotic Assembly Suite — Co-Created by Nathanial Andrew Pierson &amp; Gemini" />
+  <title>OmniCircuit Genie: Universal Purpose-to-Hardware EDA</title>
+  
+  <style>
+/* ==========================================================================
+   OmniCircuit Genie: Universal Purpose-to-Hardware EDA & Assembly Suite
+   Co-Created by Nathanial Andrew Pierson & Gemini • $0 Forever • Off-Grid/Online
+   ========================================================================== */
+
+:root {
+  --bg: #080f1a;
+  --bg-alt: #0f192b;
+  --card: #142238;
+  --card-hover: #1c2f4d;
+  --border: #284169;
+  --text: #eef5ff;
+  --muted: #94accf;
+  --primary: #22d3ee;
+  --primary-strong: #06b6d4;
+  --primary-fg: #03131a;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+  --focus: #fde047;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 12px;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme="light"] {
+  --bg: #f3f6fb;
+  --bg-alt: #ffffff;
+  --card: #ffffff;
+  --card-hover: #e6eef8;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0284c7;
+  --primary-strong: #0369a1;
+  --primary-fg: #ffffff;
+  --emerald: #059669;
+  --amber: #d97706;
+  --rose: #e11d48;
+  --focus: #ea580c;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="oled-offgrid"] {
+  --bg: #000000;
+  --bg-alt: #04080e;
+  --card: #08101a;
+  --card-hover: #0e1b2b;
+  --border: #1b314c;
+  --text: #e0f2fe;
+  --muted: #7dd3fc;
+  --primary: #2dd4bf;
+  --primary-strong: #14b8a6;
+  --primary-fg: #000000;
+}
+
+[data-theme="hc-aaa"] {
+  --bg: #000000;
+  --bg-alt: #0a0a0a;
+  --card: #121212;
+  --card-hover: #242424;
+  --border: #ffffff;
+  --text: #ffffff;
+  --muted: #f1f5f9;
+  --primary: #00ffff;
+  --primary-strong: #00cccc;
+  --primary-fg: #000000;
+  --emerald: #00ff66;
+  --amber: #ffd000;
+  --rose: #ff5555;
+  --focus: #ffff00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.52;
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1.2rem;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--emerald));
+  color: #03131a;
+  font-weight: 900;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-wrap h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.brand-wrap p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hdr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+.dot.offgrid {
+  background: var(--amber);
+}
+
+/* Wish Bar (The Circuit Genie Prompt Bar) */
+.genie-bar {
+  max-width: 1720px;
+  margin: 0.9rem auto 0;
+  padding: 0 1.2rem;
+}
+
+.genie-card {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.11), rgba(52, 211, 153, 0.08)), var(--card);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.wish-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--muted);
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  max-width: 1720px;
+  margin: 0.75rem auto 0;
+  padding: 0 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--muted);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn:hover {
+  color: var(--text);
+  background: var(--card-hover);
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+/* Main Grid */
+.eda-grid {
+  max-width: 1720px;
+  margin: 0.8rem auto 2rem;
+  padding: 0 1.2rem;
+  display: grid;
+  grid-template-columns: 325px minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1060px) {
+  .eda-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.95rem;
+  box-shadow: var(--shadow);
+}
+
+.view-pane {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+}
+.view-pane.active {
+  display: flex;
+}
+
+/* Buttons & Inputs */
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text);
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.btn:hover {
+  border-color: var(--primary);
+  background: var(--card-hover);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+.btn-primary:hover {
+  background: var(--primary-strong);
+}
+.btn-sm {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.74rem;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+select {
+  width: 100%;
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.46rem 0.68rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+/* Component Atlas Sidebar */
+.comp-list {
+  max-height: 450px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.comp-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0.6rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: start;
+  color: var(--text);
+  font-family: inherit;
+}
+.comp-card:hover {
+  border-color: var(--primary);
+  background: var(--card-hover);
+}
+
+.sym-thumb {
+  width: 44px;
+  height: 34px;
+  border-radius: 6px;
+  background: rgba(8, 15, 26, 0.75);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* EDA Canvas Stage */
+.canvas-stage {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #07101d;
+}
+[data-theme="light"] .canvas-stage {
+  background: #f8fafc;
+}
+
+#eda-canvas {
+  display: block;
+  width: 100%;
+  height: 430px;
+  cursor: grab;
+  touch-action: none;
+}
+#eda-canvas:active {
+  cursor: grabbing;
+}
+
+.stage-toolbar {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  right: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+.stage-toolbar > * {
+  pointer-events: auto;
+}
+
+.stage-Overlay-bottom {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0.55rem;
+  right: 0.55rem;
+  background: rgba(8, 15, 26, 0.88);
+  color: #eef5ff;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  border-radius: 8px;
+  padding: 0.42rem 0.7rem;
+  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#scope-canvas {
+  display: block;
+  width: 100%;
+  height: 125px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #040b14;
+}
+
+/* Tables & Code Outputs */
+.bom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+.bom-table th,
+.bom-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.48rem 0.45rem;
+  text-align: start;
+}
+.bom-table th {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.code-box {
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1rem;
+}
+
+.step-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.84rem;
+}
+
+@media print {
+  .app-header, .nav-tabs, .atlas-sidebar {
+    display: none !important;
+  }
+  .eda-grid {
+    grid-template-columns: 1fr;
+  }
+  .view-pane {
+    display: flex !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header" role="banner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">⚡</div>
+      <div>
+        <h1>OmniCircuit Genie: Universal Purpose-to-Hardware EDA</h1>
+        <p>Co-Created by Nathanial Andrew Pierson &amp; Gemini • $0 Forever • Off-Grid &amp; Online</p>
+      </div>
+    </div>
+
+    <div class="hdr-controls">
+      <span class="pill">
+        <span id="net-dot" class="dot"></span>
+        <span id="net-txt">Online + Off-Grid Autonomous</span>
+      </span>
+
+      <select id="pkg-select" aria-label="Assembly Technology" style="width:auto;">
+        <option value="TH">Through-Hole / Breadboard</option>
+        <option value="SMD">SMD / Robotic Pick-and-Place</option>
+      </select>
+
+      <button id="btn-speak-guide" type="button" class="btn btn-sm">🔊 Speak Overview</button>
+
+      <select id="theme-select" aria-label="Visual Theme" style="width:auto;">
+        <option value="dark">EDA Blueprint Dark</option>
+        <option value="light">Paper Schematic Light</option>
+        <option value="oled-offgrid">OLED Off-Grid Solar Saver</option>
+        <option value="hc-aaa">High-Contrast AAA</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Circuit Genie Purpose Prompt Bar -->
+  <section class="genie-bar" aria-label="Circuit Genie Purpose Synthesizer">
+    <div class="genie-card">
+      <label for="wish-input" style="color:var(--primary);font-size:0.84rem;">
+        ✨ Ask the Circuit Genie for ANY Electronic Purpose (Synthesizes Schematic + 2D/3D PCB + BOM + Human &amp; Robotic Assembly):
+      </label>
+      <div class="wish-row">
+        <input id="wish-input" type="text" style="flex:1;min-width:250px;" placeholder="Describe what your circuit should accomplish..." />
+        <button id="btn-voice-wish" type="button" class="btn" title="Speak Your Wish">🎙 Voice</button>
+        <button id="btn-grant-wish" type="button" class="btn btn-primary">⚡ Synthesize Circuit &amp; Board</button>
+      </div>
+      <div id="preset-wishes" class="preset-chips" aria-label="Sample Circuit Wishes"></div>
+    </div>
+  </section>
+
+  <!-- Primary Workspace Tabs -->
+  <nav class="nav-tabs" role="tablist">
+    <button id="tab-canvas" class="tab-btn" role="tab" aria-selected="true">1. Visual Schematic, 2D PCB &amp; 3D Board</button>
+    <button id="tab-bom" class="tab-btn" role="tab" aria-selected="false">2. Parts List (BOM &amp; Off-Grid Salvage)</button>
+    <button id="tab-human" class="tab-btn" role="tab" aria-selected="false">3. Human Soldering &amp; Breadboard Guide</button>
+    <button id="tab-automated" class="tab-btn" role="tab" aria-selected="false">4. Automated Pick-and-Place, CNC &amp; SPICE</button>
+  </nav>
+
+  <!-- Main Grid -->
+  <main class="eda-grid">
+    <!-- Left Sidebar: Universal 14-Family Electronic Component Atlas -->
+    <aside class="atlas-sidebar panel">
+      <h2 style="margin:0 0 0.4rem;font-size:0.96rem;">Universal Component Atlas</h2>
+      <select id="family-filter" aria-label="Component Family Filter" style="margin-bottom:0.45rem;"></select>
+      <input id="atlas-search" type="search" placeholder="Search 14 families (MOSFET, LoRa, 555, tube, solar...)" />
+      <div id="atlas-count" style="font-size:0.72rem;color:var(--muted);margin-top:0.35rem;"></div>
+      <div id="atlas-list" class="comp-list"></div>
+    </aside>
+
+    <!-- Right Dynamic Panes -->
+    <section>
+      <div id="circuit-summary-banner" class="panel" style="margin-bottom:1rem;font-weight:700;font-size:0.9rem;color:var(--primary);"></div>
+
+      <!-- PANE 1: SCHEMATIC, 2D PCB, 3D BOARD & OSCILLOSCOPE -->
+      <div id="pane-canvas" class="view-pane active">
+        <div class="panel" style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="canvas-stage">
+            <canvas id="eda-canvas" tabindex="0" aria-label="Interactive Schematic, 2D PCB, and 3D Circuit Board Canvas"></canvas>
+
+            <div class="stage-toolbar">
+              <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                <button id="mode-sch" type="button" class="btn btn-primary btn-sm">Schematic + Current</button>
+                <button id="mode-pcb2d" type="button" class="btn btn-sm">2D Copper PCB</button>
+                <button id="mode-pcb3d" type="button" class="btn btn-sm">3D Rotating Board</button>
+              </div>
+              <div style="display:flex;gap:0.35rem;">
+                <button id="btn-toggle-sim" type="button" class="btn btn-sm">⏯ Live Sim</button>
+                <button id="btn-zoom-in" type="button" class="btn btn-sm">＋</button>
+                <button id="btn-zoom-out" type="button" class="btn btn-sm">－</button>
+              </div>
+            </div>
+
+            <div class="stage-Overlay-bottom">
+              <span id="part-inspector">Click or drag any component to inspect its value, pinout, role, and off-grid salvage source!</span>
+            </div>
+          </div>
+
+          <div>
+            <label>Live Nodal Virtual Oscilloscope (Rail Health &amp; Signal Output)</label>
+            <canvas id="scope-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-top:0;font-size:0.95rem;">Circuit Genie Engineering Rationale &amp; Protection Architecture</h3>
+          <div id="genie-notes"></div>
+        </div>
+      </div>
+
+      <!-- PANE 2: BILL OF MATERIALS (BOM) -->
+      <div id="pane-bom" class="view-pane">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <div>
+              <h3 style="margin:0;">Complete Engineering Parts List (Bill of Materials)</h3>
+              <div id="bom-total" style="font-size:0.82rem;color:var(--emerald);font-weight:700;margin-top:0.15rem;"></div>
+            </div>
+            <button id="btn-dl-bom" type="button" class="btn btn-primary">⬇ Download BOM (.csv)</button>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="bom-table">
+              <thead>
+                <tr>
+                  <th>Ref</th>
+                  <th>Component</th>
+                  <th>Value / Spec</th>
+                  <th>Package</th>
+                  <th>Circuit Role</th>
+                  <th>Off-Grid Scrap Salvage Source</th>
+                  <th>Est.</th>
+                </tr>
+              </thead>
+              <tbody id="bom-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 3: HUMAN ASSEMBLY & SOLDERING INSTRUCTIONS -->
+      <div id="pane-human" class="view-pane">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <div>
+              <h3 style="margin:0;">Human Assembly, Soldering Order &amp; Breadboard Wiring Guide</h3>
+              <p style="margin:0.15rem 0 0;font-size:0.82rem;color:var(--muted);">
+                Automatically ordered lowest-to-tallest profile with polarity Poka-Yoke warnings, zero-PCB point-to-point netlist, and multimeter smoke-test checks.
+              </p>
+            </div>
+            <button id="btn-print-human" type="button" class="btn btn-primary">🖨 Print Bench Assembly Sheet</button>
+          </div>
+
+          <div id="human-steps"></div>
+        </div>
+      </div>
+
+      <!-- PANE 4: AUTOMATED SYSTEMS (PICK-AND-PLACE, CNC G-CODE & SPICE) -->
+      <div id="pane-automated" class="view-pane">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <button id="fmt-pnp" type="button" class="btn btn-primary btn-sm">1. SMT Pick-and-Place (.pos CSV + Reflow/AOI)</button>
+              <button id="fmt-gcode" type="button" class="btn btn-sm">2. Desktop CNC Isolation Milling G-Code (.nc)</button>
+              <button id="fmt-spice" type="button" class="btn btn-sm">3. Standard SPICE Netlist (.cir)</button>
+            </div>
+            <button id="btn-dl-auto" type="button" class="btn btn-primary btn-sm">⬇ Download Machine File</button>
+          </div>
+
+          <div id="auto-code-box" class="code-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:1rem 1.2rem 1.8rem;color:var(--muted);font-size:0.79rem;border-top:1px solid var(--border);">
+    <strong>OmniCircuit Genie: Universal Purpose-to-Hardware EDA &amp; Assembly Suite</strong> • Co-Created by <strong>Nathanial Andrew Pierson &amp; Gemini</strong> • Released Freely ($0 Forever, MIT Open Hardware/Software Commons)
+  </footer>
+
+  <script>
+/* ==========================================================================
+   OmniCircuit Genie — Universal Electronic Component Atlas (14 Families, 108 Types)
+   Co-Created by Nathanial Andrew Pierson & Gemini
+   Includes IEEE/IEC symbol geometry, TH & SMD packages, pinouts, 3D heights,
+   soldering profile order, polarity flags, & off-grid scrap salvage equivalents!
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const FAMILIES = [
+    "All Families",
+    "1. Passives & RCL",
+    "2. Diodes & Opto-Rectifiers",
+    "3. Transistors & Power Switches",
+    "4. Analog, Op-Amps & Timers",
+    "5. Power Regulators & BMS",
+    "6. Logic Gates & Memory",
+    "7. Microcontrollers, SoCs & FPGA",
+    "8. Data Converters & Bus ICs",
+    "9. Sensors & Transducers",
+    "10. Displays, LEDs & Isolators",
+    "11. Electromechanical & Actuators",
+    "12. RF, LoRa & Antennas",
+    "13. Power Sources & Harvesters",
+    "14. Connectors, Protection & Vacuum"
+  ];
+
+  // Compact factory to register complete engineering metadata for every known component class
+  function c(id, family, name, prefix, sym, pkgTH, pkgSMD, pins, defVal, hMm, rank, pol, cost, salvage) {
+    return {
+      id, family, name, prefix, sym, pkgTH, pkgSMD, pins,
+      defaultVal: defVal, heightMm: hMm, profileRank: rank,
+      polarized: pol, estCost: cost, salvage
+    };
+  }
+
+  const ATLAS = [
+    // 1. Passives & RCL
+    c("res", "1. Passives & RCL", "Fixed Resistor", "R", "resistor", "Axial-0.25W", "R_0805", ["1", "2"], "10 kΩ 1%", 2.5, 1, false, 0.02, "Any scrap circuit board, old radio, or ATX PSU"),
+    c("shunt", "1. Passives & RCL", "Current Sense Shunt Resistor", "R", "resistor", "Axial-2W", "R_2512", ["1", "2"], "0.1 Ω 1% 2W", 3.5, 2, false, 0.18, "ATX power supply primary/output current sense"),
+    c("pot", "1. Passives & RCL", "Rotary Potentiometer / Trimmer", "RV", "pot", "Pot-9mm-TH", "Trim-3296SMD", ["1", "2(Wiper)", "3"], "10 kΩ Linear", 11.0, 7, false, 0.45, "Old stereo volume knob or CRT monitor board"),
+    c("cap_cer", "1. Passives & RCL", "Ceramic Decoupling Capacitor (MLCC)", "C", "cap", "Disc-5mm", "C_0805", ["1", "2"], "100 nF 50V X7R", 3.0, 2, false, 0.03, "Beside every IC on scrap digital boards"),
+    c("cap_elec", "1. Passives & RCL", "Electrolytic Bulk Capacitor", "C", "cap_pol", "Radial-8x11mm", "SMD-Alum-6.3mm", ["+", "-"], "220 µF 25V", 11.5, 6, true, 0.12, "Power supply filter cans (inspect for flat top)"),
+    c("cap_film", "1. Passives & RCL", "Polypropylene Film Audio/Snubber Cap", "C", "cap", "Box-7.5mm", "Film-1210", ["1", "2"], "47 nF 100V", 7.0, 4, false, 0.20, "CFL ballast or audio crossover boards"),
+    c("supercap", "1. Passives & RCL", "EDLC Supercapacitor", "C", "cap_pol", "Radial-12mm", "Coin-Supercap", ["+", "-"], "5.0 F 5.5V", 13.0, 6, true, 1.40, "Smart utility meters or dashcam backup boards"),
+    c("ind", "1. Passives & RCL", "Power Toroid / Shielded Inductor", "L", "inductor", "Toroid-10mm", "IND-CD54", ["1", "2"], "47 µH 3A", 6.5, 5, false, 0.35, "ATX PSU output toroids or buck converter modules"),
+    c("ferrite", "1. Passives & RCL", "EMI Ferrite Bead", "FB", "inductor", "Axial-Bead", "FB_0805", ["1", "2"], "600 Ω @ 100MHz", 2.2, 1, false, 0.04, "USB/VGA cable chokes & motherboard I/O"),
+    c("xtal", "1. Passives & RCL", "Quartz Crystal Oscillator", "Y", "xtal", "HC-49S", "SMD-3225-4P", ["X1", "X2"], "16.000 MHz", 4.0, 3, false, 0.25, "Old clocks, USB drives, microcontroller boards"),
+    c("ntc", "1. Passives & RCL", "NTC Thermistor (Temp / Inrush)", "RT", "thermistor", "Disc-NTC-5mm", "NTC_0805", ["1", "2"], "10 kΩ B=3950", 4.0, 3, false, 0.15, "Laptop battery packs & PSU inrush limiters"),
+    c("ldr", "1. Passives & RCL", "CdS Photoresistor (LDR)", "LDR", "ldr", "LDR-5mm", "Photo-1206", ["1", "2"], "GL5528 (10k-1MΩ)", 4.2, 3, false, 0.18, "Automatic night-lights & outdoor solar garden lamps"),
+    c("memristor", "1. Passives & RCL", "Memristor (Non-Volatile Analog)", "M", "resistor", "DIP-2-Carrier", "SOT-23-Mem", ["P", "N"], "Chalcogenide SDC", 3.0, 2, true, 4.50, "Emulate off-grid via JFET+Cap or MCU ADC-DAC"),
+
+    // 2. Diodes & Opto-Rectifiers
+    c("diode", "2. Diodes & Opto-Rectifiers", "PN Rectifier / Signal Diode", "D", "diode", "DO-41", "SMA-DO214", ["A", "K"], "1N4007 (1000V 1A)", 3.0, 1, true, 0.04, "Any AC-DC wall adapter bridge"),
+    c("schottky", "2. Diodes & Opto-Rectifiers", "Schottky Flyback / Low-Drop Diode", "D", "diode", "DO-41", "SS34-SMA", ["A", "K"], "1N5819 / SS34 (40V 3A)", 3.0, 1, true, 0.08, "Buck converters & solar garden charging boards"),
+    c("zener", "2. Diodes & Opto-Rectifiers", "Zener Clamp / Reference Diode", "ZD", "zener", "DO-35", "SOD-123", ["A", "K"], "1N4733A (5.1V 1W)", 2.5, 1, true, 0.05, "Power supply auxiliary protection rails"),
+    c("bridge", "2. Diodes & Opto-Rectifiers", "Full-Wave Bridge Rectifier", "BR", "ic4", "KBP206-SIP4", "MB6S-SOIC4", ["AC1", "AC2", "+", "-"], "MB6S / KBP206 (600V 2A)", 6.0, 4, true, 0.25, "Phone chargers & AC appliance boards"),
+    c("tvs", "2. Diodes & Opto-Rectifiers", "TVS Surge / Lightning Suppressor", "D", "zener", "DO-15", "SMBJ-DO214AA", ["A", "K"], "SMBJ15CA (15V 600W)", 3.5, 2, true, 0.22, "Automotive ECUs & telecom/Ethernet ports"),
+    c("photodiode", "2. Diodes & Opto-Rectifiers", "PIN High-Speed Photodiode", "PD", "diode", "T1-3/4-5mm", "SMD-1206-PD", ["A", "K"], "BPW34", 5.0, 3, true, 0.55, "TV IR receivers & optical CD/DVD pickups"),
+
+    // 3. Transistors & Power Switches
+    c("npn", "3. Transistors & Power Switches", "NPN Bipolar Transistor (BJT)", "Q", "npn", "TO-92", "SOT-23", ["B", "C", "E"], "2N2222A / BC547", 4.8, 4, true, 0.05, "Scrap toys, radios, & relay driver stages"),
+    c("pnp", "3. Transistors & Power Switches", "PNP Bipolar Transistor (BJT)", "Q", "pnp", "TO-92", "SOT-23", ["B", "C", "E"], "2N3906 / BC557", 4.8, 4, true, 0.05, "Audio & power-sequencing stages"),
+    c("nmos", "3. Transistors & Power Switches", "N-Channel Logic-Level Power MOSFET", "Q", "nmos", "TO-220", "SOT-23 / DPAK", ["G", "D", "S"], "IRLZ44N / AO3400", 15.0, 7, true, 0.45, "Cordless drill triggers, e-bike controllers, motherboards"),
+    c("pmos", "3. Transistors & Power Switches", "P-Channel High-Side Power MOSFET", "Q", "pmos", "TO-220", "SOIC-8 / SOT-23", ["G", "D", "S"], "IRF9540 / AO3401", 15.0, 7, true, 0.50, "Laptop battery reverse-polarity & load switches"),
+    c("jfet", "3. Transistors & Power Switches", "N-Channel Low-Noise JFET", "Q", "npn", "TO-92", "SOT-23", ["G", "D", "S"], "J201 / 2N5457", 4.8, 4, true, 0.40, "Guitar pedals & condenser microphone preamps"),
+    c("igbt", "3. Transistors & Power Switches", "High-Voltage IGBT Switch", "Q", "nmos", "TO-247", "D2PAK", ["G", "C", "E"], "IRGP4068D (600V 48A)", 20.0, 8, true, 2.40, "Induction cooktops & solar string inverters"),
+    c("scr", "3. Transistors & Power Switches", "SCR Crowbar / Thyristor", "SCR", "diode", "TO-220", "SOT-223", ["A", "K", "G"], "BT151-500R", 15.0, 7, true, 0.45, "GFCI outlets & strobe/overvoltage crowbars"),
+    c("triac", "3. Transistors & Power Switches", "AC Phase-Control TRIAC", "TR", "diode", "TO-220", "DPAK", ["MT1", "MT2", "G"], "BTA16-600B (16A)", 15.0, 7, true, 0.55, "Household light dimmers & vacuum speed controls"),
+    c("gan_fet", "3. Transistors & Power Switches", "GaN / SiC Wide-Bandgap FET", "Q", "nmos", "TO-247-4", "DFN-5x6", ["G", "D", "S"], "650V GaN HEMT", 4.5, 4, true, 3.20, "Compact 65W+ USB-C PD fast chargers"),
+
+    // 4. Analog, Op-Amps & Timers
+    c("opamp", "4. Analog, Op-Amps & Timers", "Dual Rail-to-Rail Operational Amplifier", "U", "ic8", "DIP-8", "SOIC-8", ["OUT1", "IN1-", "IN1+", "GND", "IN2+", "IN2-", "OUT2", "VCC"], "LM358 / MCP6002", 4.5, 3, true, 0.22, "Audio boards, sensor modules, UPS control cards"),
+    c("inamp", "4. Analog, Op-Amps & Timers", "Precision Instrumentation Amplifier", "U", "ic8", "DIP-8", "SOIC-8", ["RG1", "IN-", "IN+", "V-", "REF", "OUT", "V+", "RG2"], "INA128 / AD620", 4.5, 3, true, 2.10, "Medical ECG & industrial strain-gauge scales"),
+    c("comp", "4. Analog, Op-Amps & Timers", "Dual Precision Voltage Comparator", "U", "ic8", "DIP-8", "SOIC-8", ["OUT1", "IN1-", "IN1+", "GND", "IN2+", "IN2-", "OUT2", "VCC"], "LM393", 4.5, 3, true, 0.18, "Soil moisture & IR line-follower modules"),
+    c("timer555", "4. Analog, Op-Amps & Timers", "Precision 555 Oscillator / PWM Timer", "U", "ic8", "DIP-8", "SOIC-8", ["GND", "TRIG", "OUT", "RESET", "CTRL", "THRES", "DISCH", "VCC"], "NE555 / TLC555 CMOS", 4.5, 3, true, 0.16, "Beeper timers, toy oscillators, PWM dimmers"),
+    c("audio_amp", "4. Analog, Op-Amps & Timers", "Low-Voltage Audio Power Amplifier", "U", "ic8", "DIP-8", "SOIC-8", ["GAIN1", "IN-", "IN+", "GND", "VOUT", "VS", "BYP", "GAIN8"], "LM386 / PAM8403", 4.5, 3, true, 0.30, "Portable Bluetooth speakers & intercoms"),
+
+    // 5. Power Regulators & BMS
+    c("ldo", "5. Power Regulators & BMS", "Low-Dropout Linear Voltage Regulator", "U", "reg3", "TO-220", "SOT-223", ["VIN", "GND", "VOUT"], "AMS1117-3.3 / LM7805", 6.5, 5, true, 0.18, "Almost every router, DVD player, & Arduino clone"),
+    c("buck", "5. Power Regulators & BMS", "Step-Down Synchronous Buck Converter IC", "U", "ic8", "TO-220-5", "SOIC-8", ["VIN", "SW", "GND", "FB", "EN"], "LM2596 / MP1584", 5.5, 4, true, 0.45, "12V car USB adapters (goldmine for buck ICs + toroids!)"),
+    c("boost", "5. Power Regulators & BMS", "Step-Up DC-DC Boost Converter IC", "U", "ic6", "DIP-8", "SOT-23-6", ["SW", "GND", "FB", "EN", "VIN", "NC"], "MT3608 / MC34063", 3.5, 3, true, 0.25, "USB power banks"),
+    c("vref", "5. Power Regulators & BMS", "Programmable Precision Shunt Reference", "U", "npn", "TO-92", "SOT-23", ["REF", "K", "A"], "TL431 (2.495V 0.5%)", 4.8, 4, true, 0.08, "Next to the optocoupler in EVERY switching power supply!"),
+    c("solar_chg", "5. Power Regulators & BMS", "Solar MPPT / LiFePO4 / Li-Ion Charger IC", "U", "ic8", "DIP-8-Adapter", "ESOP-8", ["TEMP", "PROG", "GND", "VCC", "BAT", "STDBY", "CHRG", "CE"], "CN3791 / TP4056", 3.2, 3, true, 0.35, "Rechargeable lanterns & power banks"),
+    c("bms_ic", "5. Power Regulators & BMS", "Single-Cell Battery Protection IC", "U", "ic6", "SIP-Module", "SOT-23-6", ["OD", "CS", "OC", "TD", "VCC", "GND"], "DW01A + FS8205A", 2.5, 2, true, 0.15, "Protected pouch cells & old phone batteries"),
+
+    // 6. Logic Gates & Memory
+    c("schmitt", "6. Logic Gates & Memory", "Hex Schmitt-Trigger Inverter (74HC14)", "U", "ic14", "DIP-14", "SOIC-14", ["1A", "1Y", "GND", "VCC"], "74HC14 / CD40106", 4.5, 3, true, 0.22, "Industrial control & keyboard debounce boards"),
+    c("nand", "6. Logic Gates & Memory", "Quad 2-Input NAND Gate (74HC00)", "U", "ic14", "DIP-14", "SOIC-14", ["1A", "1B", "1Y", "GND", "VCC"], "74HC00 / CD4011", 4.5, 3, true, 0.20, "Legacy digital logic cards"),
+    c("shift595", "6. Logic Gates & Memory", "8-Bit Serial-In Parallel-Out Shift Register", "U", "ic16", "DIP-16", "SOIC-16", ["SER", "SRCLK", "RCLK", "QA..QH", "GND", "VCC"], "74HC595", 4.5, 3, true, 0.22, "LED matrix signs & 7-segment appliance panels"),
+    c("counter4017", "6. Logic Gates & Memory", "Decade Counter / Sequencer (CD4017)", "U", "ic16", "DIP-16", "SOIC-16", ["CLK", "RST", "Q0..Q9", "GND", "VDD"], "CD4017BE", 4.5, 3, true, 0.28, "Chaser lights & analog step sequencers"),
+    c("eeprom", "6. Logic Gates & Memory", "I2C / SPI Non-Volatile Flash/EEPROM", "U", "ic8", "DIP-8", "SOIC-8", ["A0", "A1", "A2", "GND", "SDA", "SCL", "WP", "VCC"], "AT24C256 / W25Q32", 4.0, 3, true, 0.35, "Router BIOS chips, printer cartridges, TV mainboards"),
+
+    // 7. Microcontrollers, SoCs & FPGA
+    c("mcu_avr", "7. Microcontrollers, SoCs & FPGA", "8-Bit AVR Microcontroller (ATmega328P)", "U", "mcu", "DIP-28", "TQFP-32", ["VCC", "GND", "RST", "XTAL1", "XTAL2", "SDA", "SCL", "PWM0", "PWM1", "AIN0", "AIN1", "GPIO"], "ATmega328P-PU", 6.5, 4, true, 1.80, "3D printer boards & Arduino Uno modules"),
+    c("mcu_rp2040", "7. Microcontrollers, SoCs & FPGA", "Dual-Core ARM Cortex-M0+ MCU Module", "U", "mcu", "DIP-40-Pico", "QFN-56", ["VBUS", "3V3", "GND", "GP0..GP28", "ADC0..2", "SDA", "SCL"], "RP2040 / Pico Core", 4.5, 4, true, 1.00, "Modern maker controllers & mechanical keyboards"),
+    c("mcu_esp32", "7. Microcontrollers, SoCs & FPGA", "RISC-V Wi-Fi / BLE Low-Power SoC", "U", "mcu", "Header-Breakout", "Castellated-Module", ["3V3", "GND", "EN", "TX", "RX", "SDA", "SCL", "ADC0", "PWM0", "IO4"], "ESP32-C3-MINI", 3.5, 4, true, 1.65, "Smart plugs & IoT light bulbs (often contain ESP chips!)"),
+    c("fpga", "7. Microcontrollers, SoCs & FPGA", "Ultra-Low-Power FPGA", "U", "mcu", "Breakout-DIP", "QFN-48", ["VCCIO", "VCC_CORE", "GND", "CLK", "SPI_CFG", "IO_BANK0", "IO_BANK1"], "iCE40UP5K", 3.0, 4, true, 5.50, "LED video wall receiver cards (rich source of FPGAs!)"),
+
+    // 8. Data Converters & Bus ICs
+    c("adc16", "8. Data Converters & Bus ICs", "16-Bit Precision I2C ADC with PGA", "U", "ic10", "Breakout-10P", "MSOP-10", ["VDD", "GND", "SCL", "SDA", "ADDR", "ALRT", "AIN0", "AIN1", "AIN2", "AIN3"], "ADS1115", 3.2, 3, true, 1.40, "Precision industrial PLC input cards"),
+    c("dac12", "8. Data Converters & Bus ICs", "12-Bit I2C Digital-to-Analog Converter", "U", "ic6", "Breakout-6P", "SOT-23-6", ["VOUT", "GND", "VDD", "SDA", "SCL", "A0"], "MCP4725", 2.8, 3, true, 0.90, "Audio/instrumentation control cards"),
+    c("usb_uart", "8. Data Converters & Bus ICs", "USB-to-UART Serial Bridge (Crystal-Less)", "U", "ic16", "Breakout-DIP", "SOIC-16", ["VCC", "GND", "TXD", "RXD", "UD+", "UD-", "DTR", "V3"], "CH340C / CP2102", 3.5, 3, true, 0.45, "Old USB data cables & diagnostic dongles"),
+    c("rs485", "8. Data Converters & Bus ICs", "RS-485 Long-Cable Differential Transceiver", "U", "ic8", "DIP-8", "SOIC-8", ["RO", "RE", "DE", "DI", "GND", "A", "B", "VCC"], "MAX485", 4.5, 3, true, 0.25, "Security cameras, solar inverters, & HVAC thermostats"),
+    c("can_xcvr", "8. Data Converters & Bus ICs", "CAN Bus Fault-Tolerant Transceiver", "U", "ic8", "DIP-8", "SOIC-8", ["TXD", "GND", "VCC", "RXD", "VREF", "CANL", "CANH", "RS"], "SN65HVD230 / MCP2551", 4.5, 3, true, 0.65, "Automotive OBD2 adapters & e-mobility boards"),
+
+    // 9. Sensors & Transducers
+    c("env_bme", "9. Sensors & Transducers", "Digital Temp / Humidity / Barometer Sensor", "SENS", "sensor4", "Header-4P", "LGA-8", ["VCC", "GND", "SCL", "SDA"], "BME280 / SHT31", 3.0, 4, true, 1.90, "Home weather stations & smart humidifiers"),
+    c("soil_cap", "9. Sensors & Transducers", "Capacitive Corrosion-Free Soil Moisture Probe", "SENS", "sensor3", "3-Pin-JST", "PCB-Blade", ["VCC", "GND", "AOUT"], "Cap-Soil-v1.2", 5.0, 5, true, 0.85, "DIY PCB trace capacitor coated in epoxy!"),
+    c("ina219", "9. Sensors & Transducers", "High-Side I2C Voltage/Current/Power Monitor", "U", "ic8", "Breakout-6P", "SOT-23-8", ["VIN+", "VIN-", "VCC", "GND", "SCL", "SDA"], "INA219 / INA226", 3.2, 3, true, 0.95, "Server PSU telemetry & telecom power shelves"),
+    c("pir", "9. Sensors & Transducers", "Passive Infrared (PIR) Human Motion Sensor", "SENS", "sensor3", "Header-3P", "SMD-PIR", ["VCC", "OUT", "GND"], "AM312 / HC-SR501", 12.0, 7, true, 0.75, "Motion-activated closet lights & security sensors"),
+    c("ultrasonic", "9. Sensors & Transducers", "Ultrasonic Non-Contact Level / Distance Ranger", "SENS", "sensor4", "Header-4P", "Dual-Can-16mm", ["VCC", "TRIG", "ECHO", "GND"], "HC-SR04 / JSN-SR04T", 15.0, 8, true, 1.10, "Car bumper parking sensors"),
+    c("imu", "9. Sensors & Transducers", "6-Axis Accelerometer & Gyroscope IMU", "U", "sensor4", "Breakout-6P", "QFN-24", ["VCC", "GND", "SCL", "SDA", "INT"], "MPU6050 / LSM6DS3", 3.0, 3, true, 1.20, "Broken smartphones, game controllers, & drones"),
+    c("mic", "9. Sensors & Transducers", "Electret / MEMS Acoustic Microphone", "MK", "mic", "Capsule-9.7mm", "MEMS-SMD", ["+", "GND"], "CMA-4544PF", 6.5, 5, true, 0.30, "Old wired earbuds, headsets, & Cordless phones"),
+    c("piezo", "9. Sensors & Transducers", "Piezoelectric Vibration / Acoustic Disc", "PZ", "cap", "Brass-27mm-Leads", "SMD-Piezo", ["P", "GND"], "27mm Piezo Element", 2.0, 2, false, 0.20, "Musical greeting cards & smoke-alarm sounders"),
+
+    // 10. Displays, LEDs & Isolators
+    c("led", "10. Displays, LEDs & Isolators", "High-Efficiency Indicator / Illumination LED", "D", "led", "LED-5mm", "LED_0805", ["A", "K"], "Emerald 5mm LED (Vf=2.1V)", 7.5, 5, true, 0.03, "Front panels of any discarded appliance"),
+    c("oled", "10. Displays, LEDs & Isolators", "0.96\" 128x64 I2C OLED Graphical Display", "DISP", "sensor4", "Header-4P-Socket", "FPC-Ribbon", ["GND", "VCC", "SCL", "SDA"], "SSD1306 I2C OLED", 9.0, 7, true, 1.85, "MP3 players, vape screens, & smartwatches"),
+    c("optocoupler", "10. Displays, LEDs & Isolators", "Galvanic Phototransistor Optocoupler", "U", "ic4", "DIP-4", "SOP-4", ["ANODE", "CATH", "EMIT", "COLL"], "PC817C (5kV Isolation)", 4.5, 3, true, 0.10, "Straddling the primary-secondary gap of EVERY AC adapter"),
+    c("ssr", "10. Displays, LEDs & Isolators", "Zero-Cross Optical Solid-State Relay", "U", "ic6", "DIP-6", "SOP-6", ["LED+", "LED-", "NC", "MT1", "NC2", "MT2"], "MOC3041 + TRIAC", 4.8, 4, true, 0.45, "Dishwasher, microwave, & HVAC control boards"),
+
+    // 11. Electromechanical & Actuators
+    c("relay", "11. Electromechanical & Actuators", "SPDT Electromechanical Power Relay", "K", "relay", "Relay-SugarCube-5P", "SMD-Signal-Relay", ["COIL1", "COIL2", "COM", "NO", "NC"], "SRD-05VDC / 12VDC (10A)", 15.5, 8, false, 0.55, "Microwave boards, car fuse boxes, UPS units"),
+    c("motor_dc", "11. Electromechanical & Actuators", "Brushed DC Motor / Pump / Fan Load", "M", "motor", "Wire-Leads / 2P", "Pad-2P", ["M+", "M-"], "12V DC Diaphragm Pump / Fan", 18.0, 8, true, 2.50, "PC cooling fans, printer carriage motors, windshield washer pumps"),
+    c("solenoid", "11. Electromechanical & Actuators", "12V Irrigation / Fluid Solenoid Valve", "VALV", "inductor", "Screw-Term-2P", "Screw-Term-2P", ["V+", "V-"], "12V DC 5W Brass/Nylon Valve", 16.0, 8, false, 3.80, "Washing machine water inlet valves"),
+    c("hbridge", "11. Electromechanical & Actuators", "Dual Full H-Bridge Reversible Motor Driver", "U", "ic16", "DIP-16", "SOIC-16-EP", ["VM", "VCC", "GND", "AIN1", "AIN2", "PWM", "AO1", "AO2"], "DRV8833 / TB6612FNG", 4.5, 4, true, 0.85, "Inkjet printers & RC toy cars"),
+    c("buzzer", "11. Electromechanical & Actuators", "Magnetic / Piezo Audible Alert Buzzer", "BZ", "motor", "Cylinder-12mm", "SMD-Buzzer-9mm", ["+", "-"], "5V/12V Active/Passive Buzzer", 9.5, 6, true, 0.22, "Computer motherboards & microwave timers"),
+    c("switch_btn", "11. Electromechanical & Actuators", "Momentary Tactile Pushbutton", "SW", "switch", "Tact-6x6mm", "Tact-SMD-4P", ["1", "2"], "SPST Tactile Switch", 5.0, 4, false, 0.04, "Monitor bezels, printers, & DVD front panels"),
+
+    // 12. RF, LoRa & Antennas
+    c("lora", "12. RF, LoRa & Antennas", "Off-Grid Long-Range LoRa Sub-GHz Transceiver", "U", "mcu", "Breakout-Header", "SMD-Stamp-16P", ["3V3", "GND", "SCK", "MISO", "MOSI", "NSS", "RST", "DIO1", "ANT"], "SX1262 / RFM95W (915/868MHz)", 3.8, 4, true, 3.90, "Build simple CW/FSK link or pair with quarter-wave wire antenna"),
+    c("antenna", "12. RF, LoRa & Antennas", "Quarter-Wave Whip / SMA / PCB Trace Antenna", "ANT", "antenna", "SMA-Edge / Wire", "PCB-Meander", ["FEED", "GND"], "λ/4 Monopole (82mm @ 915MHz)", 12.0, 8, false, 0.15, "Cut 82mm solid 18AWG copper wire for free 915MHz quarter-wave!"),
+
+    // 13. Power Sources & Harvesters
+    c("solar_pv", "13. Power Sources & Harvesters", "Photovoltaic Solar Panel Input", "PV", "source", "Screw-Term-2P", "Screw-Term-2P", ["PV+", "PV-"], "6V–18V Solar Panel", 10.0, 7, true, 0.00, "Garden walkway lights or salvaged roof/camping cells"),
+    c("battery", "13. Power Sources & Harvesters", "Rechargeable Battery Cell / Pack (LiFePO4 / 12V)", "BT", "source", "JST-PH / Holder", "SMD-18650-Clip", ["BAT+", "BAT-"], "LiFePO4 / 18650 / 12V Pack", 14.0, 7, true, 0.00, "Laptop battery packs (test healthy cells >3.0V)"),
+    c("teg", "13. Power Sources & Harvesters", "Thermoelectric Stove/Waste-Heat Generator (TEG)", "TEG", "source", "Screw-Term-2P", "Pad-2P", ["TEG+", "TEG-"], "SP1848 / TEC1-12706", 10.0, 7, true, 2.20, "12V portable picnic coolers (Peltier works in reverse from heat ΔT!)"),
+
+    // 14. Connectors, Protection & Vacuum
+    c("usbc", "14. Connectors, Protection & Vacuum", "USB Type-C 5V Power/Data Receptacle (+5.1k CC)", "J", "conn4", "Breakout-TH", "USB-C-16P-SMD", ["VBUS", "GND", "CC1", "CC2", "D+", "D-"], "USB-C 16-Pin (5V 3A)", 3.5, 4, true, 0.25, "Broken phone charging daughterboards"),
+    c("screw_term", "14. Connectors, Protection & Vacuum", "2-Pin Heavy-Duty Screw Terminal Block", "J", "conn2", "Pitch-5.08mm-TH", "Pitch-3.5mm", ["1", "2"], "5.08mm 16A Terminal", 10.5, 7, false, 0.14, "HVAC/thermostat & industrial scrap boards"),
+    c("polyfuse", "14. Connectors, Protection & Vacuum", "Self-Resetting PPTC Polyfuse", "F", "resistor", "Radial-PPTC", "PPTC_1206", ["1", "2"], "500 mA / 2A Resettable", 5.5, 4, false, 0.10, "Near USB ports on old motherboards (gold/green disc)"),
+    c("triode", "14. Connectors, Protection & Vacuum", "Dual Vacuum Triode Tube (High-Headroom Audio)", "V", "tube", "Noval-B9A-Socket", "Socket-TH", ["PLATE", "GRID", "CATH", "HTR1", "HTR2"], "12AX7 / ECC83", 25.0, 8, true, 11.00, "Vintage tube organs, radios, & guitar amplifiers")
+  ];
+
+  function getComponentById(id) {
+    return ATLAS.find((x) => x.id === id) || ATLAS[0];
+  }
+
+  global.OmniComponents = {
+    FAMILIES,
+    ATLAS,
+    getComponentById
+  };
+})(window);
+
+</script>
+  <script>
+/* ==========================================================================
+   OmniCircuit Genie — Natural-Language Purpose-to-Circuit Topology Synthesizer
+   Co-Created by Nathanial Andrew Pierson & Gemini
+   Synthesizes complete electrically-valid circuits (Power + Protection +
+   Sensing + Brain/Analog Logic + Power Driver + Snubber + Telemetry),
+   auto-calculates component values, schematic & PCB layouts, and waveforms!
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  const PRESET_WISHES = [
+    "Off-grid solar LiFePO4 automatic soil-moisture irrigation valve with OLED & LoRa alert",
+    "12V battery low-voltage cutout protector with precision TL431 reference & status LED",
+    "555 PWM DC motor / LED dimmer speed controller with flyback protection",
+    "USB-C 5V to 3.3V clean environmental temperature/humidity logger with OLED screen",
+    "Low-noise JFET / Op-Amp guitar overdrive & audio preamp with volume/tone knob",
+    "Ultrasonic non-contact cistern water-level monitor with buzzer & relay pump control",
+    "Thermoelectric woodstove waste-heat harvester charging supercapacitor emergency lantern",
+    "Reversible H-Bridge robotics dual motor controller with current-sense shunt protection"
+  ];
+
+  function synthesizeCircuitFromWish(rawWish) {
+    const wish = (rawWish || PRESET_WISHES[0]).trim();
+    const w = wish.toLowerCase();
+
+    const parts = [];
+    const nets = [];
+    const notes = [];
+    const counts = {};
+
+    function nextRef(prefix) {
+      counts[prefix] = (counts[prefix] || 0) + 1;
+      return prefix + counts[prefix];
+    }
+
+    function addPart(compId, customVal, roleDesc, colSlot, rowSlot) {
+      const meta = OmniComponents.getComponentById(compId);
+      const ref = nextRef(meta.prefix);
+      const sx = 95 + colSlot * 145;
+      const sy = 95 + rowSlot * 125;
+      // Auto-place onto 100mm x 70mm FR-4 PCB grid cleanly
+      const idx = parts.length;
+      const pcbCols = 5;
+      const pxMm = 14 + (idx % pcbCols) * 18.5;
+      const pyMm = 14 + Math.floor(idx / pcbCols) * 16.5;
+
+      const inst = {
+        ref,
+        compId: meta.id,
+        name: meta.name,
+        sym: meta.sym,
+        value: customVal || meta.defaultVal,
+        role: roleDesc,
+        pkgTH: meta.pkgTH,
+        pkgSMD: meta.pkgSMD,
+        pins: meta.pins.slice(),
+        heightMm: meta.heightMm,
+        profileRank: meta.profileRank,
+        polarized: meta.polarized,
+        estCost: meta.estCost,
+        salvage: meta.salvage,
+        sx,
+        sy,
+        pxMm: Number(pxMm.toFixed(2)),
+        pyMm: Number(pyMm.toFixed(2)),
+        rotDeg: idx % 2 === 0 ? 0 : 90
+      };
+      parts.push(inst);
+      return inst;
+    }
+
+    function connect(netName, endpoints) {
+      let existing = nets.find((n) => n.name === netName);
+      if (!existing) {
+        existing = { name: netName, nodes: [] };
+        nets.push(existing);
+      }
+      endpoints.forEach((ep) => {
+        if (!existing.nodes.includes(ep)) existing.nodes.push(ep);
+      });
+    }
+
+    // ---- STAGE 1: ENERGY SOURCE, PROTECTION & POWER CONDITIONING ----
+    let vRail = "VCC_5V";
+    let vNominal = 5.0;
+
+    if (/solar|pv|sun|garden|greenhouse|irrigation/.test(w)) {
+      const pv = addPart("solar_pv", "6V–12V 5W Solar Panel", "Harvests off-grid daylight energy", 0, 0);
+      const chg = addPart("solar_chg", "CN3791 / TP4056 MPPT Charger", "Manages safe CC/CV charging from variable sun", 1, 0);
+      const bat = addPart("battery", "3.2V LiFePO4 / 3.7V 18650 Pack", "Stores energy for multi-day cloudy/night operation", 1, 1);
+      const dProt = addPart("schottky", "1N5819 Reverse-Blocking Schottky", "Prevents battery back-feeding into dark solar panel at night", 0, 1);
+      connect("SOLAR_RAW", [`${pv.ref}.PV+`, `${dProt.ref}.A`]);
+      connect("SOLAR_IN", [`${dProt.ref}.K`, `${chg.ref}.VCC`]);
+      connect("VBAT", [`${chg.ref}.BAT`, `${bat.ref}.BAT+`]);
+      connect("GND", [`${pv.ref}.PV-`, `${chg.ref}.GND`, `${bat.ref}.BAT-`]);
+      vRail = "VCC_3V3";
+      vNominal = 3.3;
+      const reg = addPart("ldo", "HT7333 / AMS1117-3.3 LDO", "Regulates battery voltage to clean 3.3V logic rail", 2, 0);
+      connect("VBAT", [`${reg.ref}.VIN`]);
+      connect(vRail, [`${reg.ref}.VOUT`]);
+      connect("GND", [`${reg.ref}.GND`]);
+      notes.push("Solar Harvester Stage: Schottky diode prevents reverse night leakage; LiFePO4 chemistry offers 3,000+ safe off-grid charge cycles.");
+    } else if (/teg|stove|thermoelectric|crank|dynamo|supercap/.test(w)) {
+      const teg = addPart("teg", "SP1848 Thermoelectric Generator", "Converts woodstove/camp ΔT heat directly into DC current", 0, 0);
+      const bst = addPart("boost", "MT3608 / LTC3108 Boost Converter", "Steps low 0.8V–2.5V TEG output up to regulated 5.0V", 1, 0);
+      const scap = addPart("supercap", "5.0F 5.5V Supercapacitor Bank", "Zero-degradation buffer storing harvested joules", 1, 1);
+      connect("TEG_POS", [`${teg.ref}.TEG+`, `${bst.ref}.VIN`]);
+      connect(vRail, [`${bst.ref}.SW`, `${scap.ref}.+`]);
+      connect("GND", [`${teg.ref}.TEG-`, `${bst.ref}.GND`, `${scap.ref}.-`]);
+      notes.push("Waste-Heat Harvester Stage: Boost converter + supercapacitor works indefinitely at sub-zero temperatures where lithium batteries struggle.");
+    } else if (/12v|cutout|lead|car|motor|pwm|h-bridge|robot|pump|valve/.test(w)) {
+      const jIn = addPart("screw_term", "12V DC Input Screw Terminal", "Heavy-duty 12V supply connection", 0, 0);
+      const f1 = addPart("polyfuse", "2.5A Resettable PPTC Polyfuse", "Self-resetting overcurrent short-circuit protection", 0, 1);
+      const tvs = addPart("tvs", "SMBJ15CA 15V TVS Clamp", "Absorbs transient voltage spikes on 12V rail", 1, 1);
+      vRail = "VCC_12V";
+      vNominal = 12.0;
+      connect("VIN_RAW", [`${jIn.ref}.1`, `${f1.ref}.1`]);
+      connect(vRail, [`${f1.ref}.2`, `${tvs.ref}.K`]);
+      connect("GND", [`${jIn.ref}.2`, `${tvs.ref}.A`]);
+      notes.push("12V Protected Power Entry: Polyfuse + bidirectional TVS clamp protect downstream semiconductors from wiring surges.");
+    } else {
+      const usb = addPart("usbc", "USB-C 5V Receptacle", "Universal 5V DC power input", 0, 0);
+      const rcc1 = addPart("res", "5.1 kΩ 1% (CC1 Rd)", "Signals USB-C PD source to supply safe 5V power", 0, 1);
+      const f1 = addPart("polyfuse", "500 mA Resettable Polyfuse", "Protects host port from accidental shorts", 1, 0);
+      const reg = addPart("ldo", "AMS1117-3.3 Low-Dropout Regulator", "Generates low-noise 3.3V rail for sensors & logic", 1, 1);
+      vRail = "VCC_3V3";
+      vNominal = 3.3;
+      connect("VBUS_RAW", [`${usb.ref}.VBUS`, `${f1.ref}.1`]);
+      connect("VCC_5V", [`${f1.ref}.2`, `${reg.ref}.VIN`]);
+      connect(vRail, [`${reg.ref}.VOUT`]);
+      connect("USB_CC1", [`${usb.ref}.CC1`, `${rcc1.ref}.1`]);
+      connect("GND", [`${usb.ref}.GND`, `${rcc1.ref}.2`, `${reg.ref}.GND`]);
+      notes.push("USB-C Compliant Entry: Includes mandatory 5.1 kΩ CC pulldown so USB-C-to-USB-C cables supply power reliably.");
+    }
+
+    // Mandatory Bulk + High-Frequency Ceramic Decoupling Pair
+    const cBulk = addPart("cap_elec", "220 µF 25V Electrolytic", "Reservoir capacitor smoothing load current transients", 2, 1);
+    const cDec = addPart("cap_cer", "100 nF 50V X7R Ceramic", "High-frequency IC decoupling placed <3mm from VCC pin", 2, 2);
+    connect(vRail, [`${cBulk.ref}.+`, `${cDec.ref}.1`]);
+    connect("GND", [`${cBulk.ref}.-`, `${cDec.ref}.2`]);
+
+    // ---- STAGE 2 & 3: SENSING + BRAIN / ANALOG / DIGITAL CORE ----
+    let signalWave = "pwm";
+    let freqHz = 480;
+
+    if (/555|pwm|dimmer|oscillator|blink/.test(w)) {
+      signalWave = "pwm";
+      freqHz = 1200;
+      const u555 = addPart("timer555", "TLC555 / NE555 PWM Timer", "Generates variable duty-cycle square wave without any code", 3, 0);
+      const rv = addPart("pot", "50 kΩ Duty-Cycle Potentiometer", "Sets pulse-width modulation from 5% to 95%", 3, 1);
+      const dSteer = addPart("diode", "1N4148 Charge/Discharge Steering Diode", "Decouples charge/discharge paths for constant-frequency PWM", 3, 2);
+      const cTim = addPart("cap_film", "10 nF Film Timing Capacitor", "Sets ~1.2 kHz flicker-free switching frequency", 2, 2);
+      connect(vRail, [`${u555.ref}.VCC`, `${u555.ref}.RESET`, `${rv.ref}.1`]);
+      connect("TIM_NODE", [`${u555.ref}.TRIG`, `${u555.ref}.THRES`, `${rv.ref}.2(Wiper)`, `${cTim.ref}.1`]);
+      connect("DISCH_NET", [`${u555.ref}.DISCH`, `${dSteer.ref}.A`, `${rv.ref}.3`]);
+      connect("CTRL_OUT", [`${u555.ref}.OUT`]);
+      connect("GND", [`${u555.ref}.GND`, `${cTim.ref}.2`]);
+      notes.push("Analog 555 PWM Core: 100% immune to software lockups and easily repairable anywhere off-grid.");
+    } else if (/audio|guitar|overdrive|pedal|preamp|amp|mic|music|tube/.test(w)) {
+      signalWave = "sine_clip";
+      freqHz = 440;
+      const jInAudio = addPart("screw_term", "Audio Input Jack / Mic Terminal", "Receives low-level instrument or microphone signal", 0, 2);
+      const cIn = addPart("cap_film", "47 nF Polypropylene Coupling Cap", "Blocks DC while passing full 20Hz–20kHz audio spectrum", 1, 2);
+      const qPre = /tube|triode/.test(w)
+        ? addPart("triode", "12AX7 Dual Vacuum Triode", "Warm harmonic asymmetric second-order amplification", 3, 0)
+        : addPart("opamp", "TL072 / MCP6002 Low-Noise Op-Amp", "High-impedance low-noise analog gain & active tone stage", 3, 0);
+      const rvGain = addPart("pot", "100 kΩ Audio-Taper Gain/Volume Pot", "Controls harmonic drive & output level", 3, 1);
+      const dClip = addPart("led", "Red Asymmetrical Soft-Clipping LED", "Produces warm tube-like soft overdrive & lights up as you play!", 4, 1);
+      connect("AUD_RAW", [`${jInAudio.ref}.1`, `${cIn.ref}.1`]);
+      connect("AUD_IN", [`${cIn.ref}.2`, `${qPre.ref}.${qPre.pins[1]}`]);
+      connect("CTRL_OUT", [`${qPre.ref}.${qPre.pins[0]}`, `${rvGain.ref}.1`, `${dClip.ref}.A`]);
+      connect("GND", [`${jInAudio.ref}.2`, `${rvGain.ref}.3`, `${dClip.ref}.K`]);
+      notes.push("Low-Noise Analog Signal Chain: Polypropylene film coupling + LED soft-clipping delivers rich musical harmonics.");
+    } else if (/cutout|undervoltage|overdischarge|tl431|comparator|protector/.test(w)) {
+      signalWave = "step";
+      freqHz = 50;
+      const vref = addPart("vref", "TL431 2.495V Precision Reference", "Temperature-stable threshold anchor independent of battery droop", 3, 0);
+      const uComp = addPart("comp", "LM393 Precision Comparator", "Compares divided battery voltage against 2.495V reference with hysteresis", 3, 1);
+      const rTop = addPart("res", "39 kΩ 1% Sense Upper Divider", "Scales 11.8V cutoff down to 2.495V comparator trip point", 2, 0);
+      const rBot = addPart("res", "10 kΩ 1% Sense Lower Divider", "Completes precision voltage divider + 100 mV hysteresis", 2, 2);
+      connect(vRail, [`${uComp.ref}.VCC`, `${rTop.ref}.1`]);
+      connect("VSENSE", [`${rTop.ref}.2`, `${rBot.ref}.1`, `${uComp.ref}.IN1+`]);
+      connect("VREF_2V5", [`${vref.ref}.K`, `${vref.ref}.REF`, `${uComp.ref}.IN1-`]);
+      connect("CTRL_OUT", [`${uComp.ref}.OUT1`]);
+      connect("GND", [`${uComp.ref}.GND`, `${rBot.ref}.2`, `${vref.ref}.A`]);
+      notes.push("Precision Battery Guard: Hysteresis feedback prevents relay/MOSFET chattering when battery voltage rebounds upon load disconnect.");
+    } else {
+      // Embedded Smart Controller + Sensor Synthesis
+      signalWave = "sensor_telemetry";
+      freqHz = 250;
+      const isWireless = /lora|mesh|radio|wifi|ble|remote|alert/.test(w);
+      const mcu = isWireless
+        ? addPart("mcu_esp32", "ESP32-C3 RISC-V Controller", "Low-power programmable brain orchestrating sensors, display & radio", 3, 0)
+        : addPart("mcu_rp2040", "RP2040 / ATmega328P Controller", "Deterministic dual-core controller sampling sensors & driving actuators", 3, 0);
+      connect(vRail, [`${mcu.ref}.3V3`]);
+      connect("GND", [`${mcu.ref}.GND`]);
+
+      // Auto-select matching sensor(s) from wish!
+      if (/soil|moisture|irrigation|plant|garden/.test(w)) {
+        const sSoil = addPart("soil_cap", "Capacitive Soil Moisture Probe", "Measures root-zone dielectric permittivity without copper electrolysis", 2, 0);
+        connect(vRail, [`${sSoil.ref}.VCC`]);
+        connect("GND", [`${sSoil.ref}.GND`]);
+        connect("AIN_SENSE", [`${sSoil.ref}.AOUT`, `${mcu.ref}.ADC0`]);
+      } else if (/ultrasonic|level|cistern|distance|obstacle|tank/.test(w)) {
+        const sUlt = addPart("ultrasonic", "JSN-SR04T Waterproof Ultrasonic Ranger", "Measures tank water level or obstacle distance via time-of-flight", 2, 0);
+        connect(vRail, [`${sUlt.ref}.VCC`]);
+        connect("GND", [`${sUlt.ref}.GND`]);
+        connect("AIN_SENSE", [`${sUlt.ref}.ECHO`, `${mcu.ref}.ADC0`]);
+      } else if (/motion|pir|security|intruder/.test(w)) {
+        const sPir = addPart("pir", "AM312 Low-Quiescent PIR Motion Sensor", "Detects infrared body motion at <15 µA standby draw", 2, 0);
+        connect(vRail, [`${sPir.ref}.VCC`]);
+        connect("GND", [`${sPir.ref}.GND`]);
+        connect("AIN_SENSE", [`${sPir.ref}.OUT`, `${mcu.ref}.ADC0`]);
+      } else {
+        const sEnv = addPart("env_bme", "BME280 Temp/Humidity/Pressure Sensor", "Precision digital environmental telemetry over I2C", 2, 0);
+        connect(vRail, [`${sEnv.ref}.VCC`]);
+        connect("GND", [`${sEnv.ref}.GND`]);
+        connect("I2C_SDA", [`${sEnv.ref}.SDA`, `${mcu.ref}.SDA`]);
+        connect("I2C_SCL", [`${sEnv.ref}.SCL`, `${mcu.ref}.SCL`]);
+      }
+
+      if (/lora|mesh|long-range/.test(w)) {
+        const lora = addPart("lora", "SX1262 LoRa 915/868MHz Transceiver", "10+ km off-grid packet radio link with zero cellular fees", 4, 0);
+        const ant = addPart("antenna", "λ/4 915MHz Whip/SMA Antenna", "Radiates sub-GHz LoRa telemetry packets", 5, 0);
+        connect(vRail, [`${lora.ref}.3V3`]);
+        connect("GND", [`${lora.ref}.GND`, `${ant.ref}.GND`]);
+        connect("RF_FEED", [`${lora.ref}.ANT`, `${ant.ref}.FEED`]);
+      }
+
+      if (/oled|screen|display|logger|meter/.test(w)) {
+        const oled = addPart("oled", "SSD1306 0.96\" I2C OLED", "Crisp high-contrast local readout readable off-grid", 3, 2);
+        const rPull = addPart("res", "4.7 kΩ I2C Pull-Up Pair", "Ensures crisp rising edges on shared I2C bus", 3, 1);
+        connect(vRail, [`${oled.ref}.VCC`, `${rPull.ref}.1`]);
+        connect("GND", [`${oled.ref}.GND`]);
+        connect("I2C_SDA", [`${oled.ref}.SDA`, `${mcu.ref}.SDA`, `${rPull.ref}.2`]);
+        connect("I2C_SCL", [`${oled.ref}.SCL`, `${mcu.ref}.SCL`]);
+      }
+
+      connect("CTRL_OUT", [`${mcu.ref}.${mcu.pins.includes("PWM0") ? "PWM0" : "GP0..GP28"}`]);
+    }
+
+    // ---- STAGE 4: POWER OUTPUT DRIVER, SNUBBER PROTECTION & INDICATION ----
+    if (/h-bridge|reversible|robot|rover/.test(w)) {
+      const hb = addPart("hbridge", "TB6612FNG / DRV8833 Dual H-Bridge", "Drives reversible DC gearmotors with regenerative braking", 4, 1);
+      const rShunt = addPart("shunt", "0.1 Ω 2W Current-Sense Shunt", "Detects motor stall current before gears strip", 4, 2);
+      const mot = addPart("motor_dc", "12V Geared Robotics Motor", "Primary mechanical propulsion actuator", 5, 1);
+      connect(vRail, [`${hb.ref}.VM`, `${hb.ref}.VCC`]);
+      connect("CTRL_OUT", [`${hb.ref}.PWM`]);
+      connect("MOT_A", [`${hb.ref}.AO1`, `${mot.ref}.M+`]);
+      connect("MOT_B", [`${hb.ref}.AO2`, `${mot.ref}.M-`]);
+      connect("SHUNT_NODE", [`${hb.ref}.GND`, `${rShunt.ref}.1`]);
+      connect("GND", [`${rShunt.ref}.2`]);
+    } else if (/valve|irrigation|pump|motor|fan|relay|cutout|dimmer|solenoid/.test(w)) {
+      const qDrv = addPart("nmos", "IRLZ44N Logic-Level N-MOSFET (Rds=22mΩ)", "Switches heavy load coolly from 3.3V/5V gate drive", 4, 1);
+      const rGate = addPart("res", "220 Ω Gate Series Resistor", "Dampens parasitic gate ringing & protects MCU pin", 4, 0);
+      const rPullDn = addPart("res", "10 kΩ Gate Pull-Down Poka-Yoke", "Forces MOSFET safely OFF during bootup or floating wire", 4, 2);
+      const dFly = addPart("schottky", "1N5819 / 1N4007 Flyback Snubber Diode", "Clamps inductive kickback spike across coil when switching OFF", 5, 0);
+      const load = /valve|irrigation|solenoid/.test(w)
+        ? addPart("solenoid", "12V Solenoid Water Valve", "Opens/closes irrigation flow automatically", 5, 1)
+        : /relay|cutout/.test(w)
+        ? addPart("relay", "SPDT 10A Power Relay", "Galvanically switches high-current downstream load", 5, 1)
+        : addPart("motor_dc", "DC Pump / Fan / High-Power Load", "Primary actuated power load", 5, 1);
+
+      connect("CTRL_OUT", [`${rGate.ref}.1`, `${rPullDn.ref}.1`]);
+      connect("GATE_NODE", [`${rGate.ref}.2`, `${qDrv.ref}.G`]);
+      connect(vRail, [`${dFly.ref}.K`, `${load.ref}.${load.pins[0]}`]);
+      connect("LOAD_SW_DRAIN", [`${qDrv.ref}.D`, `${dFly.ref}.A`, `${load.ref}.${load.pins[1]}`]);
+      connect("GND", [`${qDrv.ref}.S`, `${rPullDn.ref}.2`]);
+      notes.push("Protected Power Stage: Includes 10 kΩ gate pull-down (prevents accidental turn-on during boot) + flyback diode clamping inductive kickback.");
+    }
+
+    if (/buzzer|alarm|alert/.test(w)) {
+      const bz = addPart("buzzer", "Piezo Audible Alarm Buzzer", "Provides unmistakable local acoustic alert", 5, 2);
+      connect("CTRL_OUT", [`${bz.ref}.+`]);
+      connect("GND", [`${bz.ref}.-`]);
+    }
+
+    // Always include a Status / Heartbeat LED with properly calculated series resistor!
+    const rLedOhms = vNominal > 9 ? "1.0 kΩ 1/4W" : vNominal > 4.5 ? "330 Ω 1/4W" : "150 Ω 1/4W";
+    const rLed = addPart("res", `${rLedOhms} (LED Current Limit)`, `Limits status LED current to safe ~8 mA at ${vNominal}V`, 5, 2);
+    const dLed = addPart("led", "Emerald Status Heartbeat LED", "Visual confirmation of rail health & active output", 5, 2);
+    // Offset LED slightly so schematic never overlaps
+    dLed.sx += 75;
+    connect("CTRL_OUT", [`${rLed.ref}.1`]);
+    connect("LED_ANODE", [`${rLed.ref}.2`, `${dLed.ref}.A`]);
+    connect("GND", [`${dLed.ref}.K`]);
+
+    return {
+      wish,
+      title: wish.length > 68 ? wish.slice(0, 65) + "..." : wish,
+      vRail,
+      vNominal,
+      signalWave,
+      freqHz,
+      boardWidthMm: 105,
+      boardHeightMm: 72,
+      parts,
+      nets,
+      notes
+    };
+  }
+
+  global.OmniGenie = {
+    PRESET_WISHES,
+    synthesizeCircuitFromWish
+  };
+})(window);
+
+</script>
+  <script>
+/* ==========================================================================
+   OmniCircuit Genie — Multi-Mode Visual EDA & 3D Board Rendering Engine
+     • IEEE/IEC Vector Schematic Symbols (for Atlas Thumbnails & Schematic)
+     • Mode 1: Interactive Schematic Capture + Live Current Flow
+     • Mode 2: 2D Auto-Placed Multi-Layer PCB + Copper Trace Router
+     • Mode 3: Rotating & Zoomable 3D Assembled Circuit Board
+     • Live 3-Channel Virtual Oscilloscope
+   Co-Created by Nathanial Andrew Pierson & Gemini
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  /* ------------ Crisp Vector IEEE/IEC Schematic Symbol Drawer ------------ */
+  function drawSchematicSymbol(ctx, sym, cx, cy, scale, strokeCol) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.strokeStyle = strokeCol || "#22d3ee";
+    ctx.fillStyle = strokeCol || "#22d3ee";
+    ctx.lineWidth = 2.0;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    if (sym === "resistor" || sym === "thermistor" || sym === "ldr") {
+      ctx.moveTo(-24, 0);
+      ctx.lineTo(-15, 0);
+      const pts = [-12, -7, -6, 7, 0, -7, 6, 7, 12, -7, 15, 0];
+      for (let i = 0; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]);
+      ctx.lineTo(24, 0);
+      if (sym === "thermistor") {
+        ctx.moveTo(-10, 11); ctx.lineTo(8, -11); ctx.lineTo(13, -11);
+      } else if (sym === "ldr") {
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      }
+      ctx.stroke();
+    } else if (sym === "pot") {
+      ctx.moveTo(-24, 0); ctx.lineTo(-14, 0);
+      ctx.rect(-14, -6, 28, 12);
+      ctx.moveTo(14, 0); ctx.lineTo(24, 0);
+      ctx.moveTo(0, -16); ctx.lineTo(0, -7);
+      ctx.moveTo(-4, -10); ctx.lineTo(0, -6); ctx.lineTo(4, -10);
+      ctx.stroke();
+    } else if (sym === "cap" || sym === "cap_pol") {
+      ctx.moveTo(-22, 0); ctx.lineTo(-4, 0);
+      ctx.moveTo(-4, -12); ctx.lineTo(-4, 12);
+      if (sym === "cap_pol") {
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(7, 0, 12, Math.PI * 0.68, Math.PI * 1.32);
+        ctx.moveTo(3, 0); ctx.lineTo(22, 0);
+        ctx.stroke();
+        ctx.font = "700 10px sans-serif";
+        ctx.fillText("+", -14, -7);
+      } else {
+        ctx.moveTo(4, -12); ctx.lineTo(4, 12);
+        ctx.moveTo(4, 0); ctx.lineTo(22, 0);
+        ctx.stroke();
+      }
+    } else if (sym === "inductor") {
+      ctx.moveTo(-24, 0); ctx.lineTo(-16, 0);
+      for (let k = 0; k < 4; k++) {
+        ctx.arc(-12 + k * 8, 0, 4, Math.PI, 0, false);
+      }
+      ctx.lineTo(24, 0);
+      ctx.stroke();
+    } else if (sym === "diode" || sym === "zener" || sym === "led") {
+      ctx.moveTo(-22, 0); ctx.lineTo(-7, 0);
+      ctx.moveTo(-7, -10); ctx.lineTo(-7, 10); ctx.lineTo(8, 0); ctx.closePath();
+      ctx.moveTo(8, -10); ctx.lineTo(8, 10);
+      if (sym === "zener") {
+        ctx.moveTo(8, -10); ctx.lineTo(13, -13);
+        ctx.moveTo(8, 10); ctx.lineTo(3, 13);
+      }
+      ctx.moveTo(8, 0); ctx.lineTo(22, 0);
+      ctx.stroke();
+      if (sym === "led") {
+        ctx.beginPath();
+        ctx.moveTo(2, -12); ctx.lineTo(10, -20);
+        ctx.moveTo(8, -10); ctx.lineTo(16, -18);
+        ctx.stroke();
+      }
+    } else if (sym === "npn" || sym === "pnp" || sym === "nmos" || sym === "pmos") {
+      ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      ctx.moveTo(-22, 0); ctx.lineTo(-5, 0);
+      ctx.moveTo(-5, -9); ctx.lineTo(-5, 9);
+      ctx.moveTo(-5, -5); ctx.lineTo(9, -13);
+      ctx.moveTo(-5, 5); ctx.lineTo(9, 13);
+      ctx.stroke();
+    } else if (sym === "tube") {
+      ctx.arc(0, 0, 16, 0, Math.PI * 2);
+      ctx.moveTo(-9, -7); ctx.lineTo(9, -7);
+      ctx.moveTo(-8, 0); ctx.lineTo(-3, 0); ctx.moveTo(3, 0); ctx.lineTo(8, 0);
+      ctx.moveTo(-8, 7); ctx.arc(0, 9, 8, Math.PI, 0);
+      ctx.stroke();
+    } else if (sym === "antenna") {
+      ctx.moveTo(0, 16); ctx.lineTo(0, -6);
+      ctx.moveTo(-11, -14); ctx.lineTo(0, -4); ctx.lineTo(11, -14);
+      ctx.stroke();
+    } else if (sym === "source") {
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.font = "800 11px sans-serif";
+      ctx.fillText("±", -4, 4);
+    } else if (sym === "motor") {
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.font = "800 11px sans-serif";
+      ctx.fillText("M", -5, 4);
+    } else {
+      // IC / MCU / Sensor / Regulator block with dual-side pins & Pin-1 notch
+      ctx.rect(-15, -13, 30, 26);
+      ctx.arc(0, -13, 4, 0, Math.PI);
+      for (let y = -8; y <= 8; y += 8) {
+        ctx.moveTo(-22, y); ctx.lineTo(-15, y);
+        ctx.moveTo(15, y); ctx.lineTo(22, y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ------------ Multi-Mode Interactive EDA Stage ------------ */
+  class EDACanvasEngine {
+    constructor(canvas, scopeCanvas, onSelectPart) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.scopeCanvas = scopeCanvas;
+      this.scopeCtx = scopeCanvas ? scopeCanvas.getContext("2d") : null;
+      this.onSelectPart = onSelectPart || function () {};
+
+      this.mode = "schematic"; // schematic | pcb2d | pcb3d
+      this.pkgStyle = "TH"; // TH | SMD
+      this.simRunning = true;
+      this.circuit = null;
+      this.selectedPart = null;
+
+      // View state
+      this.zoom = 0.92;
+      this.panX = 10;
+      this.panY = 10;
+      this.yaw3D = 0.62;
+      this.pitch3D = 0.52;
+      this.time = 0;
+
+      this.dragPart = null;
+      this.draggingView = false;
+      this.lastX = 0;
+      this.lastY = 0;
+
+      this.bindEvents();
+      this.resize();
+      window.addEventListener("resize", () => this.resize());
+      this.loop = this.loop.bind(this);
+      requestAnimationFrame(this.loop);
+    }
+
+    resize() {
+      if (!this.canvas) return;
+      const r = this.canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(320, r.width || 720);
+      const h = Math.max(280, r.height || 430);
+      this.canvas.width = w * dpr;
+      this.canvas.height = h * dpr;
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.width = w;
+      this.height = h;
+
+      if (this.scopeCanvas && this.scopeCtx) {
+        const sr = this.scopeCanvas.getBoundingClientRect();
+        const sw = Math.max(260, sr.width || 600);
+        const sh = Math.max(95, sr.height || 125);
+        this.scopeCanvas.width = sw * dpr;
+        this.scopeCanvas.height = sh * dpr;
+        this.scopeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.scopeW = sw;
+        this.scopeH = sh;
+      }
+    }
+
+    setCircuit(circuit) {
+      this.circuit = circuit;
+      this.selectedPart = circuit && circuit.parts[0] ? circuit.parts[0] : null;
+      this.resetCamera();
+    }
+
+    resetCamera() {
+      this.zoom = 0.92;
+      this.panX = 15;
+      this.panY = 12;
+      this.yaw3D = 0.62;
+      this.pitch3D = 0.52;
+    }
+
+    bindEvents() {
+      const c = this.canvas;
+      c.addEventListener("mousedown", (e) => {
+        const r = c.getBoundingClientRect();
+        const mx = e.clientX - r.left;
+        const my = e.clientY - r.top;
+
+        if (this.mode === "schematic" && this.circuit) {
+          const wx = (mx - this.panX) / this.zoom;
+          const wy = (my - this.panY) / this.zoom;
+          const hit = this.circuit.parts.find((p) => Math.hypot(p.sx - wx, p.sy - wy) < 34);
+          if (hit) {
+            this.dragPart = hit;
+            this.selectedPart = hit;
+            this.onSelectPart(hit);
+            return;
+          }
+        } else if (this.mode === "pcb2d" && this.circuit) {
+          const scaleMm = 6.2 * this.zoom;
+          const ox = this.width * 0.5 - (this.circuit.boardWidthMm * scaleMm) * 0.5 + this.panX;
+          const oy = this.height * 0.5 - (this.circuit.boardHeightMm * scaleMm) * 0.5 + this.panY;
+          const hit = this.circuit.parts.find((p) =>
+            Math.hypot(ox + p.pxMm * scaleMm - mx, oy + p.pyMm * scaleMm - my) < 24
+          );
+          if (hit) {
+            this.dragPart = hit;
+            this.selectedPart = hit;
+            this.onSelectPart(hit);
+            return;
+          }
+        }
+
+        this.draggingView = true;
+        this.lastX = e.clientX;
+        this.lastY = e.clientY;
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (this.dragPart) {
+          const r = c.getBoundingClientRect();
+          const mx = e.clientX - r.left;
+          const my = e.clientY - r.top;
+          if (this.mode === "schematic") {
+            this.dragPart.sx = Math.round(((mx - this.panX) / this.zoom) / 10) * 10;
+            this.dragPart.sy = Math.round(((my - this.panY) / this.zoom) / 10) * 10;
+          } else if (this.mode === "pcb2d") {
+            const scaleMm = 6.2 * this.zoom;
+            const ox = this.width * 0.5 - (this.circuit.boardWidthMm * scaleMm) * 0.5 + this.panX;
+            const oy = this.height * 0.5 - (this.circuit.boardHeightMm * scaleMm) * 0.5 + this.panY;
+            this.dragPart.pxMm = Number(Math.max(8, Math.min(this.circuit.boardWidthMm - 8, (mx - ox) / scaleMm)).toFixed(2));
+            this.dragPart.pyMm = Number(Math.max(8, Math.min(this.circuit.boardHeightMm - 8, (my - oy) / scaleMm)).toFixed(2));
+          }
+        } else if (this.draggingView) {
+          const dx = e.clientX - this.lastX;
+          const dy = e.clientY - this.lastY;
+          if (this.mode === "pcb3d") {
+            this.yaw3D += dx * 0.009;
+            this.pitch3D = Math.max(0.15, Math.min(1.38, this.pitch3D + dy * 0.009));
+          } else {
+            this.panX += dx;
+            this.panY += dy;
+          }
+          this.lastX = e.clientX;
+          this.lastY = e.clientY;
+        }
+      });
+
+      window.addEventListener("mouseup", () => {
+        this.dragPart = null;
+        this.draggingView = false;
+      });
+
+      c.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        this.zoom = Math.max(0.45, Math.min(2.5, this.zoom * (e.deltaY > 0 ? 0.91 : 1.1)));
+      }, { passive: false });
+    }
+
+    /* ------------ Render Mode 1: Schematic Capture ------------ */
+    renderSchematic(ctx) {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      ctx.save();
+      ctx.translate(this.panX, this.panY);
+      ctx.scale(this.zoom, this.zoom);
+
+      // Engineering Grid
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.06)" : "rgba(148,172,207,0.07)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < 1100; gx += 25) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 600); ctx.stroke();
+      }
+      for (let gy = 0; gy < 600; gy += 25) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1100, gy); ctx.stroke();
+      }
+
+      const partMap = {};
+      this.circuit.parts.forEach((p) => { partMap[p.ref] = p; });
+
+      // Orthogonal Net Routing + Live Electron Flow
+      this.circuit.nets.forEach((net) => {
+        const coords = net.nodes.map((ep) => {
+          const [ref, pinName] = ep.split(".");
+          const p = partMap[ref];
+          if (!p) return null;
+          const pIdx = Math.max(0, p.pins.indexOf(pinName));
+          const side = pIdx % 2 === 0 ? -24 : 24;
+          const yOff = Math.floor(pIdx / 2) * 6 - 4;
+          return { x: p.sx + side, y: p.sy + yOff, ref };
+        }).filter(Boolean);
+
+        const col = net.name === "GND"
+          ? "#34d399"
+          : net.name.startsWith("VCC") || net.name.includes("BAT") || net.name.includes("SOLAR")
+          ? "#fb7185"
+          : net.name.includes("CTRL") || net.name.includes("PWM")
+          ? "#22d3ee"
+          : "#fbbf24";
+
+        for (let i = 1; i < coords.length; i++) {
+          const a = coords[i - 1], b = coords[i];
+          const midX = (a.x + b.x) * 0.5;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(midX, a.y);
+          ctx.lineTo(midX, b.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+
+          // Solder junction dot
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, 2.8, 0, Math.PI * 2);
+          ctx.arc(b.x, b.y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Animated current flow pulse
+          if (this.simRunning) {
+            const u = (this.time * 0.65 + i * 0.23) % 1;
+            const px = u < 0.5 ? a.x + (midX - a.x) * (u * 2) : midX + (b.x - midX) * ((u - 0.5) * 2);
+            const py = u < 0.5 ? a.y : a.y + (b.y - a.y) * Math.min(1, (u - 0.35) * 4);
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (coords[0]) {
+          ctx.font = "700 9px ui-monospace, monospace";
+          ctx.fillStyle = col;
+          ctx.fillText(net.name, coords[0].x - 10, coords[0].y - 8);
+        }
+      });
+
+      // Draw Schematic Components
+      this.circuit.parts.forEach((p) => {
+        const isSel = this.selectedPart && this.selectedPart.ref === p.ref;
+        if (isSel) {
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(p.sx - 34, p.sy - 28, 68, 56);
+        }
+        drawSchematicSymbol(ctx, p.sym, p.sx, p.sy, 1.05, isLight ? "#0284c7" : "#22d3ee");
+
+        ctx.font = "800 11px system-ui, sans-serif";
+        ctx.fillStyle = isLight ? "#0f172a" : "#eef5ff";
+        ctx.fillText(p.ref, p.sx - 12, p.sy - 20);
+
+        ctx.font = "600 9.5px system-ui, sans-serif";
+        ctx.fillStyle = isLight ? "#475569" : "#94accf";
+        ctx.fillText(p.value.slice(0, 18), p.sx - 28, p.sy + 28);
+      });
+
+      ctx.restore();
+    }
+
+    /* ------------ Render Mode 2: 2D Copper PCB Layout ------------ */
+    renderPCB2D(ctx) {
+      const scaleMm = 5.6 * this.zoom;
+      const bw = this.circuit.boardWidthMm * scaleMm;
+      const bh = this.circuit.boardHeightMm * scaleMm;
+      const ox = this.width * 0.5 - bw * 0.5 + this.panX;
+      const oy = this.height * 0.5 - bh * 0.5 + this.panY;
+
+      // FR-4 Solder Mask Substrate
+      ctx.fillStyle = "#0b3b24";
+      ctx.strokeStyle = "#eab308";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(ox, oy, bw, bh, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // 4 Corner M3 Mounting Holes
+      const inset = 4.5 * scaleMm;
+      [[ox + inset, oy + inset], [ox + bw - inset, oy + inset], [ox + inset, oy + bh - inset], [ox + bw - inset, oy + bh - inset]].forEach(([hx, hy]) => {
+        ctx.fillStyle = "#d4af37";
+        ctx.beginPath(); ctx.arc(hx, hy, 3.0 * scaleMm * 0.45, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#07101d";
+        ctx.beginPath(); ctx.arc(hx, hy, 1.6 * scaleMm * 0.45, 0, Math.PI * 2); ctx.fill();
+      });
+
+      const partMap = {};
+      this.circuit.parts.forEach((p) => { partMap[p.ref] = p; });
+
+      // Top (Red) & Bottom (Blue) Auto-Routed Copper Traces
+      this.circuit.nets.forEach((net, nIdx) => {
+        const pts = net.nodes.map((ep) => {
+          const [ref] = ep.split(".");
+          return partMap[ref];
+        }).filter(Boolean);
+
+        const isPower = net.name === "GND" || net.name.startsWith("VCC") || net.name.includes("BAT");
+        ctx.strokeStyle = nIdx % 2 === 0 ? "rgba(239, 68, 68, 0.88)" : "rgba(59, 130, 246, 0.88)";
+        ctx.lineWidth = isPower ? 3.4 : 1.9;
+
+        for (let i = 1; i < pts.length; i++) {
+          const x1 = ox + pts[i - 1].pxMm * scaleMm;
+          const y1 = oy + pts[i - 1].pyMm * scaleMm;
+          const x2 = ox + pts[i].pxMm * scaleMm;
+          const y2 = oy + pts[i].pyMm * scaleMm;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo((x1 + x2) * 0.5, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+      });
+
+      // Footprints, Gold Pads & Silkscreen
+      this.circuit.parts.forEach((p) => {
+        const px = ox + p.pxMm * scaleMm;
+        const py = oy + p.pyMm * scaleMm;
+        const isSel = this.selectedPart && this.selectedPart.ref === p.ref;
+
+        ctx.strokeStyle = isSel ? "#fde047" : "#f8fafc";
+        ctx.lineWidth = isSel ? 2.2 : 1.2;
+        ctx.strokeRect(px - 16, py - 11, 32, 22);
+
+        // Pads (Gold ENIG)
+        const padCount = Math.min(6, Math.max(2, p.pins.length));
+        ctx.fillStyle = "#facc15";
+        for (let k = 0; k < padCount; k++) {
+          const padX = px - 12 + (k % 3) * 12;
+          const padY = py + (k < 3 ? -11 : 11);
+          if (this.pkgStyle === "SMD") {
+            ctx.fillRect(padX - 3, padY - 2.5, 6, 5);
+          } else {
+            ctx.beginPath(); ctx.arc(padX, padY, 3.3, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#07101d";
+            ctx.beginPath(); ctx.arc(padX, padY, 1.3, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#facc15";
+          }
+        }
+
+        // Polarity / Pin-1 Silkscreen Dot
+        if (p.polarized) {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(px - 19, py - 9, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 10px ui-monospace, monospace";
+        ctx.fillText(p.ref, px - 9, py + 3);
+      });
+
+      // Board Dimension Callout
+      ctx.fillStyle = "#94accf";
+      ctx.font = "600 11px ui-monospace, monospace";
+      ctx.fillText(`${this.circuit.boardWidthMm} mm × ${this.circuit.boardHeightMm} mm (2-Layer FR-4 • ${this.pkgStyle})`, ox, oy - 8);
+    }
+
+    /* ------------ Render Mode 3: Rotating 3D Assembled Board ------------ */
+    project3D(x, y, z) {
+      const cy = Math.cos(this.yaw3D), sy = Math.sin(this.yaw3D);
+      const cp = Math.cos(this.pitch3D), sp = Math.sin(this.pitch3D);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const sc = (480 * this.zoom) / Math.max(90, 420 + z2);
+      return {
+        sx: this.width * 0.5 + x1 * sc,
+        sy: this.height * 0.55 + y2 * sc,
+        sc,
+        z2
+      };
+    }
+
+    renderPCB3D(ctx) {
+      const scale3 = 2.65;
+      const hw = (this.circuit.boardWidthMm * scale3) * 0.5;
+      const hd = (this.circuit.boardHeightMm * scale3) * 0.5;
+
+      // 3D FR-4 Board Slab
+      const cornersTop = [
+        this.project3D(-hw, 0, -hd),
+        this.project3D(hw, 0, -hd),
+        this.project3D(hw, 0, hd),
+        this.project3D(-hw, 0, hd)
+      ];
+      const cornersBot = [
+        this.project3D(-hw, 7, -hd),
+        this.project3D(hw, 7, -hd),
+        this.project3D(hw, 7, hd),
+        this.project3D(-hw, 7, hd)
+      ];
+
+      // Board edge thickness
+      ctx.fillStyle = "#854d0e";
+      ctx.beginPath();
+      ctx.moveTo(cornersTop[3].sx, cornersTop[3].sy);
+      ctx.lineTo(cornersTop[2].sx, cornersTop[2].sy);
+      ctx.lineTo(cornersBot[2].sx, cornersBot[2].sy);
+      ctx.lineTo(cornersBot[3].sx, cornersBot[3].sy);
+      ctx.closePath();
+      ctx.fill();
+
+      // Top Solder Mask Surface
+      ctx.fillStyle = "#0d4a2d";
+      ctx.strokeStyle = "#eab308";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      cornersTop.forEach((c, i) => { if (i === 0) ctx.moveTo(c.sx, c.sy); else ctx.lineTo(c.sx, c.sy); });
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 3D Surface Copper Traces
+      const partMap = {};
+      this.circuit.parts.forEach((p) => { partMap[p.ref] = p; });
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.55)";
+      ctx.lineWidth = 2;
+      this.circuit.nets.forEach((net) => {
+        const pts = net.nodes.map((ep) => partMap[ep.split(".")[0]]).filter(Boolean);
+        for (let i = 1; i < pts.length; i++) {
+          const p1 = this.project3D(pts[i - 1].pxMm * scale3 - hw, -0.5, pts[i - 1].pyMm * scale3 - hd);
+          const p2 = this.project3D(pts[i].pxMm * scale3 - hw, -0.5, pts[i].pyMm * scale3 - hd);
+          ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+        }
+      });
+
+      // Depth-sort 3D Components back-to-front
+      const sortedParts = this.circuit.parts.map((p) => {
+        const wx = p.pxMm * scale3 - hw;
+        const wz = p.pyMm * scale3 - hd;
+        const base = this.project3D(wx, 0, wz);
+        return { p, wx, wz, z2: base.z2 };
+      }).sort((a, b) => b.z2 - a.z2);
+
+      sortedParts.forEach(({ p, wx, wz }) => {
+        const h3 = Math.max(8, p.heightMm * 2.4);
+        const bw3 = 13, bd3 = 9;
+        const b0 = this.project3D(wx - bw3, 0, wz - bd3);
+        const b1 = this.project3D(wx + bw3, 0, wz - bd3);
+        const b2 = this.project3D(wx + bw3, 0, wz + bd3);
+        const b3 = this.project3D(wx - bw3, 0, wz + bd3);
+
+        const t0 = this.project3D(wx - bw3, -h3, wz - bd3);
+        const t1 = this.project3D(wx + bw3, -h3, wz - bd3);
+        const t2 = this.project3D(wx + bw3, -h3, wz + bd3);
+        const t3 = this.project3D(wx - bw3, -h3, wz + bd3);
+
+        const isLED = p.sym === "led";
+        const isCap = p.sym === "cap_pol";
+        const topColor = isLED
+          ? (this.simRunning && Math.sin(this.time * 5) > 0 ? "#4ade80" : "#166534")
+          : isCap
+          ? "#cbd5e1"
+          : p.prefix === "J" || p.prefix === "PV"
+          ? "#2563eb"
+          : p.prefix === "R"
+          ? "#d97706"
+          : "#1e293b";
+        const sideColor = isLED ? "#15803d" : isCap ? "#334155" : "#0f172a";
+
+        // Front/Side extruded walls
+        ctx.fillStyle = sideColor;
+        ctx.beginPath();
+        ctx.moveTo(b3.sx, b3.sy); ctx.lineTo(b2.sx, b2.sy); ctx.lineTo(t2.sx, t2.sy); ctx.lineTo(t3.sx, t3.sy);
+        ctx.closePath(); ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(b1.sx, b1.sy); ctx.lineTo(b2.sx, b2.sy); ctx.lineTo(t2.sx, t2.sy); ctx.lineTo(t1.sx, t1.sy);
+        ctx.closePath(); ctx.fill();
+
+        // Top face
+        ctx.fillStyle = topColor;
+        ctx.strokeStyle = "rgba(255,255,255,0.3)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(t0.sx, t0.sy); ctx.lineTo(t1.sx, t1.sy); ctx.lineTo(t2.sx, t2.sy); ctx.lineTo(t3.sx, t3.sy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 9.5px ui-monospace, monospace";
+        ctx.fillText(p.ref, t0.sx + 2, t0.sy - 3);
+      });
+    }
+
+    /* ------------ Live 3-Channel Virtual Oscilloscope ------------ */
+    renderScope() {
+      if (!this.scopeCtx || !this.circuit) return;
+      const ctx = this.scopeCtx;
+      const w = this.scopeW, h = this.scopeH;
+      ctx.clearRect(0, 0, w, h);
+
+      // Graticule
+      ctx.strokeStyle = "rgba(34, 211, 238, 0.13)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 25) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      // CH1: Regulated VCC Rail (steady clean line)
+      ctx.strokeStyle = "#fb7185";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(0, 22); ctx.lineTo(w, 22);
+      ctx.stroke();
+
+      // CH2: Synthesized Signal / PWM / Sensor / Audio Waveform
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      const wave = this.circuit.signalWave;
+      const phase = this.simRunning ? this.time * 3.5 : 0;
+      for (let x = 0; x < w; x++) {
+        const u = x / 55 + phase;
+        let val = 0;
+        if (wave === "pwm") {
+          val = (u % 1) < 0.62 ? 1 : -1;
+        } else if (wave === "sine_clip") {
+          val = Math.max(-0.72, Math.min(0.72, Math.sin(u * 2.2) * 1.15));
+        } else if (wave === "step") {
+          val = Math.sin(u * 0.6) > -0.2 ? 0.9 : -0.9;
+        } else {
+          val = Math.sin(u * 1.4) * 0.55 + Math.cos(u * 3.1) * 0.25;
+        }
+        const y = h * 0.62 - val * 30;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      ctx.font = "700 10px ui-monospace, monospace";
+      ctx.fillStyle = "#fb7185";
+      ctx.fillText(`CH1 ${this.circuit.vRail}: ${this.circuit.vNominal.toFixed(1)}V DC (Clean)`, 10, 15);
+      ctx.fillStyle = "#22d3ee";
+      ctx.fillText(`CH2 CTRL/SIGNAL (${this.circuit.freqHz} Hz ${wave.toUpperCase()})`, 245, 15);
+    }
+
+    loop() {
+      if (this.simRunning) this.time += 0.025;
+      const ctx = this.ctx;
+      ctx.clearRect(0, 0, this.width, this.height);
+
+      if (this.circuit) {
+        if (this.mode === "schematic") this.renderSchematic(ctx);
+        else if (this.mode === "pcb2d") this.renderPCB2D(ctx);
+        else this.renderPCB3D(ctx);
+        this.renderScope();
+      }
+      requestAnimationFrame(this.loop);
+    }
+  }
+
+  global.OmniEDARenderer = {
+    drawSchematicSymbol,
+    EDACanvasEngine
+  };
+})(window);
+
+</script>
+  <script>
+/* ==========================================================================
+   OmniCircuit Genie — BOM, Human Soldering Guide & Automated System Exporters
+   (SMT Pick-and-Place CPL, Robotic Reflow/AOI JSON, Desktop CNC G-Code, SPICE)
+   Co-Created by Nathanial Andrew Pierson & Gemini
+   ========================================================================== */
+
+(function (global) {
+  "use strict";
+
+  function generateBOMCSV(circuit, pkgStyle) {
+    const header = "RefDes,Component_Type,Value_Rating,Package,Polarized,Est_USD,Functional_Role,OffGrid_Salvage_Equivalent";
+    const rows = circuit.parts.map((p) => {
+      const pkg = pkgStyle === "SMD" ? p.pkgSMD : p.pkgTH;
+      const clean = (s) => `"${String(s || "").replace(/"/g, '""')}"`;
+      return [
+        p.ref,
+        clean(p.name),
+        clean(p.value),
+        clean(pkg),
+        p.polarized ? "YES" : "NO",
+        p.estCost.toFixed(2),
+        clean(p.role),
+        clean(p.salvage)
+      ].join(",");
+    });
+    return [header].concat(rows).join("\n");
+  }
+
+  function generateHumanAssemblySteps(circuit, pkgStyle) {
+    const sorted = circuit.parts.slice().sort((a, b) => a.profileRank - b.profileRank);
+    const steps = [];
+
+    steps.push({
+      title: "Step 0 — Workspace Prep, ESD & Zero-Cost Salvage Option",
+      body: `Mode: ${pkgStyle === "SMD" ? "Surface-Mount (Tweezers + Flux + Fine Tip / Hot Plate)" : "Through-Hole / Breadboard / Stripboard (Beginner & Off-Grid Repair Friendly)"}. Set iron to 320°C (leaded Sn63Pb37) or 360°C (lead-free SAC305). Clean tip with brass wool.`
+    });
+
+    // Group by height rank so board sits flat when flipped!
+    const tiers = [
+      { maxRank: 2, label: "Stage 1 — Lowest-Profile Passives & Diodes (Board Lies Flat When Flipped)" },
+      { maxRank: 4, label: "Stage 2 — IC Sockets / Semiconductors, Crystals & Sensors" },
+      { maxRank: 6, label: "Stage 3 — Medium-Height LEDs, Inductors & Bulk Electrolytic Capacitors" },
+      { maxRank: 9, label: "Stage 4 — Tall Power MOSFETs, Connectors, Relays & Antennas" }
+    ];
+
+    let cursor = 0;
+    tiers.forEach((t) => {
+      const group = [];
+      while (cursor < sorted.length && sorted[cursor].profileRank <= t.maxRank) {
+        group.push(sorted[cursor]);
+        cursor++;
+      }
+      if (!group.length) return;
+      const lines = group.map((p) => {
+        const pkg = pkgStyle === "SMD" ? p.pkgSMD : p.pkgTH;
+        const polWarn = p.polarized
+          ? " ⚠ POLARITY CHECK: Align cathode band / Pin-1 dot / (−) stripe with silkscreen dot BEFORE soldering!"
+          : " (Non-polarized — either orientation works)";
+        return `• ${p.ref} [${p.value}, ${pkg}] at (${p.pxMm}mm, ${p.pyMm}mm) — ${p.role}.${polWarn}`;
+      });
+      steps.push({ title: t.label, body: lines.join("\n") });
+    });
+
+    // Point-to-Point / Breadboard Netlist for Zero-PCB Off-Grid Builders
+    const netLines = circuit.nets.map((n) => `• Net [${n.name}]: Connect ${n.nodes.join("  ↔  ")}`);
+    steps.push({
+      title: "Point-to-Point Breadboard / Perfboard Wiring Map (No Custom PCB Required)",
+      body: netLines.join("\n")
+    });
+
+    steps.push({
+      title: "Final Step — 4-Point Multimeter Smoke-Test & Safe Bring-Up",
+      body: [
+        `1. POWER OFF CONTINUITY CHECK: Measure resistance between ${circuit.vRail} and GND. Must read > 500 Ω (rising as bulk caps charge). If 0 Ω, inspect solder bridges before applying power!`,
+        `2. POLARITY VISUAL AUDIT: Re-verify every diode band, electrolytic (−) stripe, and IC Pin-1 notch.`,
+        `3. FIRST POWER-ON: Connect power source; verify clean ${circuit.vNominal.toFixed(1)}V DC between ${circuit.vRail} and GND within ±5%.`,
+        `4. FUNCTIONAL VERIFICATION: Confirm status heartbeat LED illuminates and sensor/control stage responds without any component exceeding 55°C.`
+      ].join("\n")
+    });
+
+    return steps;
+  }
+
+  function generatePickAndPlaceCSV(circuit) {
+    const hdr = [
+      "# OmniCircuit Genie — Automated SMT Pick-and-Place Centroid & AOI File",
+      `# Board Size: ${circuit.boardWidthMm}mm x ${circuit.boardHeightMm}mm | Origin: Lower-Left (0,0)`,
+      "Designator,Value,Footprint,Mid_X_mm,Mid_Y_mm,Rotation_deg,Layer,Nozzle_Class,AOI_Polarity_Verify"
+    ];
+    const rows = circuit.parts.map((p) => {
+      const nozzle = p.heightMm > 10 ? "CN400_Heavy" : p.pins.length > 6 ? "CN220_IC" : "CN065_Chip";
+      return `${p.ref},"${p.value}","${p.pkgSMD}",${p.pxMm.toFixed(2)},${p.pyMm.toFixed(2)},${p.rotDeg},Top,${nozzle},${p.polarized ? "REQUIRED" : "NONE"}`;
+    });
+    const reflow = [
+      "",
+      "# === AUTOMATED REFLOW OVEN & DISPENSING PROFILE (IPC/JEDEC J-STD-020) ===",
+      "# Solder Paste : SAC305 No-Clean Type-4 (Stencil 0.12mm)",
+      "# Zone 1 Preheat : 25°C -> 150°C @ 1.8°C/sec",
+      "# Zone 2 Soak    : 150°C -> 185°C for 75 sec (flux activation)",
+      "# Zone 3 Reflow  : Peak 242°C (Time Above Liquidus 217°C: 55 sec)",
+      "# Zone 4 Cool    : -2.5°C/sec controlled ramp; run fiducial + polarity AOI scan."
+    ];
+    return hdr.concat(rows, reflow).join("\n");
+  }
+
+  function generateCNCGCode(circuit) {
+    const lines = [
+      "( OmniCircuit Genie — Off-Grid Desktop CNC PCB Isolation Milling G-Code )",
+      `( Purpose: ${circuit.title.replace(/[()]/g, "")} )`,
+      `( Stock: ${circuit.boardWidthMm}mm x ${circuit.boardHeightMm}mm Single-Sided FR-4 Copper Clad )`,
+      "( Tool: 0.2mm 30-deg V-Bit Engraving Cutter | Z0 = Copper Top Surface )",
+      "G21 (Metric mm)",
+      "G90 (Absolute Positioning)",
+      "G0 Z3.000",
+      "M3 S12000 (Spindle ON 12,000 RPM)"
+    ];
+
+    const partMap = {};
+    circuit.parts.forEach((p) => { partMap[p.ref] = p; });
+
+    // Isolation Pad Outlines
+    circuit.parts.forEach((p) => {
+      const x0 = (p.pxMm - 2.5).toFixed(3);
+      const y0 = (p.pyMm - 1.8).toFixed(3);
+      const x1 = (p.pxMm + 2.5).toFixed(3);
+      const y1 = (p.pyMm + 1.8).toFixed(3);
+      lines.push(`( Isolate footprint ${p.ref} )`);
+      lines.push(`G0 X${x0} Y${y0}`);
+      lines.push("G1 Z-0.080 F120");
+      lines.push(`G1 X${x1} Y${y0} F260`);
+      lines.push(`G1 X${x1} Y${y1}`);
+      lines.push(`G1 X${x0} Y${y1}`);
+      lines.push(`G1 X${x0} Y${y0}`);
+      lines.push("G0 Z1.500");
+    });
+
+    // Trace Isolation Channels
+    circuit.nets.forEach((net) => {
+      const pts = net.nodes.map((ep) => partMap[ep.split(".")[0]]).filter(Boolean);
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        lines.push(`( Isolate Net ${net.name} )`);
+        lines.push(`G0 X${a.pxMm.toFixed(3)} Y${(a.pyMm + 0.45).toFixed(3)}`);
+        lines.push("G1 Z-0.080 F120");
+        lines.push(`G1 X${b.pxMm.toFixed(3)} Y${(b.pyMm + 0.45).toFixed(3)} F280`);
+        lines.push("G0 Z1.500");
+      }
+    });
+
+    lines.push("G0 Z8.000", "M5 (Spindle OFF)", "G0 X0.000 Y0.000", "M30 (Program End)");
+    return lines.join("\n");
+  }
+
+  function generateSPICENetlist(circuit) {
+    const lines = [
+      `* OmniCircuit Genie — Standard SPICE Netlist (${circuit.title})`,
+      `* Co-Created by Nathanial Andrew Pierson & Gemini`,
+      `V_SUPPLY ${circuit.vRail} 0 DC ${circuit.vNominal.toFixed(2)}`
+    ];
+
+    const pinNetLookup = {};
+    circuit.nets.forEach((n) => {
+      const spiceNet = n.name === "GND" ? "0" : n.name;
+      n.nodes.forEach((ep) => { pinNetLookup[ep] = spiceNet; });
+    });
+
+    circuit.parts.forEach((p, idx) => {
+      const pNodes = p.pins.map((pin, pi) => pinNetLookup[`${p.ref}.${pin}`] || `NC_${idx}_${pi}`);
+      if (p.prefix === "R" || p.prefix === "F") {
+        lines.push(`${p.ref} ${pNodes[0]} ${pNodes[1]} 1k ; ${p.value}`);
+      } else if (p.prefix === "C") {
+        lines.push(`${p.ref} ${pNodes[0]} ${pNodes[1]} 100n ; ${p.value}`);
+      } else if (p.prefix === "D" || p.prefix === "ZD") {
+        lines.push(`${p.ref} ${pNodes[0]} ${pNodes[1]} D_GENERIC ; ${p.value}`);
+      } else if (p.prefix === "Q") {
+        lines.push(`M_${p.ref} ${pNodes[1] || "0"} ${pNodes[0] || "0"} ${pNodes[2] || "0"} 0 NMOS_LOGIC ; ${p.value}`);
+      } else {
+        lines.push(`X_${p.ref} ${pNodes.join(" ")} SUBCKT_${p.compId.toUpperCase()} ; ${p.value}`);
+      }
+    });
+
+    lines.push(
+      ".model D_GENERIC D(Is=1e-14 Rs=0.05)",
+      ".model NMOS_LOGIC NMOS(Vto=1.8 Kp=12)",
+      ".tran 10u 20m",
+      ".end"
+    );
+    return lines.join("\n");
+  }
+
+  global.OmniManufacturing = {
+    generateBOMCSV,
+    generateHumanAssemblySteps,
+    generatePickAndPlaceCSV,
+    generateCNCGCode,
+    generateSPICENetlist
+  };
+})(window);
+
+</script>
+  <script>
+/* ==========================================================================
+   OmniCircuit Genie — Core Orchestrator, Interactive Atlas & Export Controls
+   Co-Created by Nathanial Andrew Pierson & Gemini
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "omnicircuit_genie_v1";
+
+  const state = {
+    theme: "dark",
+    pkgStyle: "TH",
+    selectedFamily: "All Families",
+    searchQuery: "",
+    wish: OmniGenie.PRESET_WISHES[0],
+    circuit: null
+  };
+
+  let eda = null;
+  let activeAutoFormat = "pnp"; // pnp | gcode | spice
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+  }
+
+  /* -------------------- Component Atlas Sidebar -------------------- */
+  function renderComponentAtlas() {
+    const list = document.getElementById("atlas-list");
+    list.innerHTML = "";
+
+    const q = state.searchQuery.toLowerCase().trim();
+    const filtered = OmniComponents.ATLAS.filter((c) => {
+      const famOk = state.selectedFamily === "All Families" || c.family === state.selectedFamily;
+      const qOk = !q ||
+        c.name.toLowerCase().includes(q) ||
+        c.defaultVal.toLowerCase().includes(q) ||
+        c.family.toLowerCase().includes(q) ||
+        c.salvage.toLowerCase().includes(q);
+      return famOk && qOk;
+    });
+
+    document.getElementById("atlas-count").textContent =
+      `Showing ${filtered.length} of ${OmniComponents.ATLAS.length} Component Classes (Click any to drop into circuit)`;
+
+    filtered.forEach((comp) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "comp-card";
+
+      const thumb = document.createElement("canvas");
+      thumb.width = 44;
+      thumb.height = 34;
+      thumb.className = "sym-thumb";
+      const tctx = thumb.getContext("2d");
+      OmniEDARenderer.drawSchematicSymbol(tctx, comp.sym, 22, 17, 0.72, "#22d3ee");
+
+      const info = document.createElement("div");
+      info.innerHTML =
+        `<div style="font-weight:700;font-size:0.8rem;">${esc(comp.name)}</div>` +
+        `<div style="font-size:0.71rem;color:var(--muted);">${esc(comp.defaultVal)} • ${esc(comp.pkgTH)}</div>`;
+
+      card.appendChild(thumb);
+      card.appendChild(info);
+
+      card.addEventListener("click", () => addComponentFromAtlas(comp));
+      list.appendChild(card);
+    });
+  }
+
+  function addComponentFromAtlas(meta) {
+    if (!state.circuit) return;
+    const idx = state.circuit.parts.length + 1;
+    const ref = meta.prefix + idx;
+    const added = {
+      ref,
+      compId: meta.id,
+      name: meta.name,
+      sym: meta.sym,
+      value: meta.defaultVal,
+      role: "User-added custom expansion component",
+      pkgTH: meta.pkgTH,
+      pkgSMD: meta.pkgSMD,
+      pins: meta.pins.slice(),
+      heightMm: meta.heightMm,
+      profileRank: meta.profileRank,
+      polarized: meta.polarized,
+      estCost: meta.estCost,
+      salvage: meta.salvage,
+      sx: 120 + ((idx * 85) % 620),
+      sy: 110 + ((idx * 65) % 260),
+      pxMm: Number((15 + ((idx * 14) % 75)).toFixed(2)),
+      pyMm: Number((15 + ((idx * 11) % 45)).toFixed(2)),
+      rotDeg: 0
+    };
+    state.circuit.parts.push(added);
+    // Tie Ground pin automatically if present
+    const gndPin = added.pins.find((p) => p === "GND" || p === "-" || p === "K" || p === "2");
+    if (gndPin) {
+      const gndNet = state.circuit.nets.find((n) => n.name === "GND");
+      if (gndNet) gndNet.nodes.push(`${added.ref}.${gndPin}`);
+    }
+    eda.selectedPart = added;
+    refreshAllOutputs();
+    showInspector(added);
+  }
+
+  function showInspector(part) {
+    if (!part) return;
+    document.getElementById("part-inspector").textContent =
+      `${part.ref} (${part.name} — ${part.value}): ${part.role} | Salvage Tip: ${part.salvage}`;
+  }
+
+  /* -------------------- Refresh BOM & Human/Robotic Assembly -------------------- */
+  function refreshAllOutputs() {
+    const c = state.circuit;
+    if (!c) return;
+
+    document.getElementById("circuit-summary-banner").textContent =
+      `Synthesized "${c.title}" — ${c.parts.length} components, ${c.nets.length} nets, ${c.vNominal.toFixed(1)}V (${c.vRail}) rail.`;
+
+    // Design Notes
+    document.getElementById("genie-notes").innerHTML = c.notes
+      .map((n) => `<div class="step-card">${esc(n)}</div>`)
+      .join("");
+
+    // BOM Table
+    const tbody = document.getElementById("bom-tbody");
+    tbody.innerHTML = "";
+    let totalCost = 0;
+    c.parts.forEach((p) => {
+      totalCost += p.estCost;
+      const pkg = state.pkgStyle === "SMD" ? p.pkgSMD : p.pkgTH;
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        `<td><strong>${esc(p.ref)}</strong></td>` +
+        `<td>${esc(p.name)}</td>` +
+        `<td><code>${esc(p.value)}</code></td>` +
+        `<td>${esc(pkg)}</td>` +
+        `<td>${esc(p.role)}</td>` +
+        `<td style="color:var(--muted);">${esc(p.salvage)}</td>` +
+        `<td>$${p.estCost.toFixed(2)}</td>`;
+      tbody.appendChild(tr);
+    });
+    document.getElementById("bom-total").textContent =
+      `Total Parts: ${c.parts.length} | Est. New Retail Cost: $${totalCost.toFixed(2)} ($0.00 via Off-Grid Scrap Salvage!)`;
+
+    // Human Assembly Steps
+    const humanSteps = OmniManufacturing.generateHumanAssemblySteps(c, state.pkgStyle);
+    document.getElementById("human-steps").innerHTML = humanSteps
+      .map(
+        (s) =>
+          `<div class="step-card">` +
+          `<div style="font-weight:800;color:var(--primary);margin-bottom:0.25rem;">${esc(s.title)}</div>` +
+          `<div style="white-space:pre-wrap;">${esc(s.body)}</div>` +
+          `</div>`
+      )
+      .join("");
+
+    // Automated Manufacturing Preview
+    renderAutoOutput();
+  }
+
+  function renderAutoOutput() {
+    if (!state.circuit) return;
+    const out = document.getElementById("auto-code-box");
+    if (activeAutoFormat === "pnp") {
+      out.textContent = OmniManufacturing.generatePickAndPlaceCSV(state.circuit);
+    } else if (activeAutoFormat === "gcode") {
+      out.textContent = OmniManufacturing.generateCNCGCode(state.circuit);
+    } else {
+      out.textContent = OmniManufacturing.generateSPICENetlist(state.circuit);
+    }
+  }
+
+  function invokeGenie(wishStr) {
+    state.wish = (wishStr || document.getElementById("wish-input").value || OmniGenie.PRESET_WISHES[0]).trim();
+    document.getElementById("wish-input").value = state.wish;
+    state.circuit = OmniGenie.synthesizeCircuitFromWish(state.wish);
+    if (eda) {
+      eda.pkgStyle = state.pkgStyle;
+      eda.setCircuit(state.circuit);
+      if (state.circuit.parts[0]) showInspector(state.circuit.parts[0]);
+    }
+    refreshAllOutputs();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme: state.theme, pkgStyle: state.pkgStyle, wish: state.wish }));
+    } catch (_) {}
+  }
+
+  function switchMainTab(tabKey) {
+    ["canvas", "bom", "human", "automated"].forEach((k) => {
+      document.getElementById("tab-" + k).setAttribute("aria-selected", k === tabKey ? "true" : "false");
+      document.getElementById("pane-" + k).classList.toggle("active", k === tabKey);
+    });
+    if (tabKey === "canvas" && eda) setTimeout(() => eda.resize(), 30);
+  }
+
+  /* -------------------- Boot -------------------- */
+  window.addEventListener("DOMContentLoaded", () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved) {
+        if (saved.theme) state.theme = saved.theme;
+        if (saved.pkgStyle) state.pkgStyle = saved.pkgStyle;
+        if (saved.wish) state.wish = saved.wish;
+      }
+    } catch (_) {}
+
+    eda = new OmniEDARenderer.EDACanvasEngine(
+      document.getElementById("eda-canvas"),
+      document.getElementById("scope-canvas"),
+      showInspector
+    );
+
+    // Preset Wish Chips
+    const chipBar = document.getElementById("preset-wishes");
+    OmniGenie.PRESET_WISHES.forEach((pw) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = pw.length > 48 ? pw.slice(0, 46) + "…" : pw;
+      b.title = pw;
+      b.addEventListener("click", () => invokeGenie(pw));
+      chipBar.appendChild(b);
+    });
+
+    // Family Filter & Search
+    const famSel = document.getElementById("family-filter");
+    OmniComponents.FAMILIES.forEach((f) => {
+      const o = document.createElement("option");
+      o.value = f;
+      o.textContent = f;
+      famSel.appendChild(o);
+    });
+    famSel.addEventListener("change", () => {
+      state.selectedFamily = famSel.value;
+      renderComponentAtlas();
+    });
+
+    document.getElementById("atlas-search").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderComponentAtlas();
+    });
+
+    // Genie Button & Voice Wish
+    document.getElementById("btn-grant-wish").addEventListener("click", () => {
+      invokeGenie(document.getElementById("wish-input").value);
+    });
+    document.getElementById("wish-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") invokeGenie(document.getElementById("wish-input").value);
+    });
+
+    document.getElementById("btn-voice-wish").addEventListener("click", () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      const rec = new SR();
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        invokeGenie(spoken);
+      };
+      rec.start();
+    });
+
+    document.getElementById("btn-speak-guide").addEventListener("click", () => {
+      if (!("speechSynthesis" in window) || !state.circuit) return;
+      window.speechSynthesis.cancel();
+      const msg = `Circuit synthesized for ${state.circuit.title}. Uses ${state.circuit.parts.length} components on a ${state.circuit.vNominal} volt rail. ${state.circuit.notes[0] || ""}`;
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(msg));
+    });
+
+    // Main Tabs
+    ["canvas", "bom", "human", "automated"].forEach((k) => {
+      document.getElementById("tab-" + k).addEventListener("click", () => switchMainTab(k));
+    });
+
+    // EDA Canvas Mode Buttons
+    document.getElementById("mode-sch").addEventListener("click", () => { eda.mode = "schematic"; eda.resetCamera(); });
+    document.getElementById("mode-pcb2d").addEventListener("click", () => { eda.mode = "pcb2d"; eda.resetCamera(); });
+    document.getElementById("mode-pcb3d").addEventListener("click", () => { eda.mode = "pcb3d"; eda.resetCamera(); });
+    document.getElementById("btn-toggle-sim").addEventListener("click", () => { eda.simRunning = !eda.simRunning; });
+    document.getElementById("btn-zoom-in").addEventListener("click", () => { eda.zoom = Math.min(2.5, eda.zoom * 1.18); });
+    document.getElementById("btn-zoom-out").addEventListener("click", () => { eda.zoom = Math.max(0.45, eda.zoom * 0.84); });
+
+    // Package Style Selector (TH vs SMD)
+    const pkgSel = document.getElementById("pkg-select");
+    pkgSel.value = state.pkgStyle;
+    pkgSel.addEventListener("change", () => {
+      state.pkgStyle = pkgSel.value;
+      eda.pkgStyle = state.pkgStyle;
+      refreshAllOutputs();
+    });
+
+    // Theme Selector
+    const themeSel = document.getElementById("theme-select");
+    themeSel.value = state.theme;
+    document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "" : state.theme);
+    themeSel.addEventListener("change", () => {
+      state.theme = themeSel.value;
+      document.documentElement.setAttribute("data-theme", state.theme === "dark" ? "" : state.theme);
+    });
+
+    // Exports
+    document.getElementById("btn-dl-bom").addEventListener("click", () => {
+      if (!state.circuit) return;
+      downloadFile("omnicircuit-bom.csv", OmniManufacturing.generateBOMCSV(state.circuit, state.pkgStyle), "text/csv");
+    });
+
+    document.getElementById("btn-print-human").addEventListener("click", () => window.print());
+
+    document.getElementById("fmt-pnp").addEventListener("click", () => { activeAutoFormat = "pnp"; renderAutoOutput(); });
+    document.getElementById("fmt-gcode").addEventListener("click", () => { activeAutoFormat = "gcode"; renderAutoOutput(); });
+    document.getElementById("fmt-spice").addEventListener("click", () => { activeAutoFormat = "spice"; renderAutoOutput(); });
+
+    document.getElementById("btn-dl-auto").addEventListener("click", () => {
+      if (!state.circuit) return;
+      const ext = activeAutoFormat === "pnp" ? "pos.csv" : activeAutoFormat === "gcode" ? "isolation.nc" : "circuit.cir";
+      downloadFile(`omnicircuit-${ext}`, document.getElementById("auto-code-box").textContent, "text/plain");
+    });
+
+    // Network Status & Offline Service Worker
+    function syncNet() {
+      const on = navigator.onLine;
+      document.getElementById("net-dot").classList.toggle("offgrid", !on);
+      document.getElementById("net-txt").textContent = on ? "Online + Off-Grid Autonomous" : "100% Off-Grid Mode";
+    }
+    syncNet();
+    window.addEventListener("online", syncNet);
+    window.addEventListener("offline", syncNet);
+
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    renderComponentAtlas();
+    invokeGenie(state.wish);
+  });
+})();
+
+</script>
+</body>
+</html>

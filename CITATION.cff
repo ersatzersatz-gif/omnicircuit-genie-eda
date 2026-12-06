@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use, adapt, or share OmniCircuit Genie, please cite both co-creators as below."
+title: "OmniCircuit Genie: Universal Purpose-to-Hardware EDA & Assembly Suite"
+abstract: "A zero-cost, off-grid and online visual electronics & circuit design Genie representing all major electronic component families, synthesizing schematics, 2D PCBs, 3D boards, SPICE netlists, Bills of Materials, human soldering guides, and automated Pick-and-Place / CNC G-Code from natural-language purpose wishes."
+authors:
+  - family-names: "Pierson"
+    given-names: "Nathanial Andrew"
+  - name: "Gemini"
+version: 1.0.0
+date-released: 2026-12-06
+license: MIT
+keywords:
+  - electronics
+  - eda
+  - circuit-design
+  - pcb
+  - spice
+  - pick-and-place
+  - off-grid
+  - co-persistence
